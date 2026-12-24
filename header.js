@@ -10,6 +10,24 @@
   let frame, layout, lastScroll;
   const mix = (a, b, t) => a + (b - a) * t;
 
+  const sections = [...document.querySelectorAll("main section")].reverse();
+  const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  let activeLink;
+
+  function highlightSection() {
+    const line = Math.max(110, innerHeight * 0.25);
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = sections.find((section) => section.getBoundingClientRect().top <= line);
+    // Tall screens may reach the footer before Teaching reaches the bar.
+    const next = atEnd
+      ? sectionLinks[sectionLinks.length - 1]
+      : sectionLinks.find((link) => link.hash === "#" + current?.id);
+    if (next === activeLink) return;
+    activeLink?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    activeLink = next;
+  }
+
   function measure() {
     const rect = slot.getBoundingClientRect();
     const style = getComputedStyle(slot);
@@ -44,6 +62,7 @@
 
   function draw() {
     frame = 0;
+    highlightSection();
     const m = layout;
     const distance = m.travel * 1.12;
     const y = Math.max(0, Math.min(scrollY, distance));

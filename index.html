@@ -9,7 +9,9 @@
       content="Yurun Yuan, PhD student at the University of Wisconsin–Madison. Research on reinforcement learning for large language models, publications and teaching."
     />
     <link rel="canonical" href="https://yurun-yuan.github.io/" />
-    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" sizes="32x32" href="assets/icon-32.png" type="image/png" />
+    <link rel="icon" sizes="any" href="assets/icon.svg?v=2" type="image/svg+xml" />
     <meta property="og:title" content="Yurun Yuan · Computer Science · UW–Madison" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yurun-yuan.github.io/" />
@@ -18,10 +20,11 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
-    <script defer src="header.js"></script>
+    <script defer src="header.js?v=2"></script>
+    <script defer src="papers.js"></script>
   </head>
   <body id="top">
     <a href="#publications" class="skip">Skip to publications</a>
@@ -135,11 +138,72 @@
         <h2>Publications</h2>
         <div class="papers">
           <article>
+            <svg
+              class="plate policies"
+              viewBox="0 0 240 150"
+              width="240"
+              height="150"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="240" height="150" fill="#e6efeb" />
+
+              <defs>
+                <linearGradient id="slope" x2="0" y2="1">
+                  <stop stop-color="#187884" />
+                  <stop offset="1" stop-color="#96cbc4" stop-opacity=".15" />
+                </linearGradient>
+                <path id="wave" d="M-46 102C40 102 29 21 89 21S116 102 220 102H290" />
+                <path id="shift" d="M-25 107H28C122 107 117 46 165 46S199 107 291 107" />
+              </defs>
+              <circle cx="166" cy="46" r="30" fill="#fad399" />
+              <g stroke="#57838a" opacity=".46" stroke-dasharray="3 4">
+                <path d="M0 21H89V140M165 46V150M0 107H240" />
+              </g>
+              <path fill="url(#slope)" d="M-46 102C40 102 29 21 89 21S116 102 220 102H290V150H-46Z" />
+              <g stroke="#10566a" stroke-width="1.25">
+                <use href="#wave" />
+                <g opacity=".72">
+                  <use href="#wave" x="-3" y="4" />
+                  <use href="#wave" x="-6" y="8" />
+                  <use href="#wave" x="-9" y="12" />
+                  <use href="#wave" x="-12" y="16" />
+                  <use href="#wave" x="-15" y="20" />
+                  <use href="#wave" x="-18" y="24" />
+                  <use href="#wave" x="-21" y="28" />
+                  <use href="#wave" x="-24" y="32" />
+                  <use href="#wave" x="-27" y="36" />
+                  <use href="#wave" x="-30" y="40" />
+                  <use href="#wave" x="-33" y="44" />
+                </g>
+              </g>
+              <g stroke="#cd602e" stroke-width="1.4">
+                <use href="#shift" />
+                <g opacity=".76">
+                  <use href="#shift" x="3" y="4" />
+                  <use href="#shift" x="6" y="8" />
+                  <use href="#shift" x="9" y="12" />
+                  <use href="#shift" x="12" y="16" />
+                  <use href="#shift" x="15" y="20" />
+                  <use href="#shift" x="18" y="24" />
+                  <use href="#shift" x="21" y="28" />
+                  <use href="#shift" x="24" y="32" />
+                  <use href="#shift" x="27" y="36" />
+                </g>
+              </g>
+              <use href="#shift" stroke="#b8481f" stroke-width="2.4" />
+              <circle cx="89" cy="21" r="5.2" fill="#124d5e" stroke="#fffaf0" stroke-width="2.2" />
+              <g class="traveler">
+                <circle cx="165" cy="46" r="6.4" fill="#eb703d" stroke="#fffaf0" stroke-width="2.2" />
+              </g>
+              <path d="M24 45v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+              <path d="M216 18v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+            </svg>
             <div class="venue">NeurIPS <span>2026</span></div>
-            <div>
+            <div class="paper-info">
               <h3>
                 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.25725"
-                  >Anatomy of Off-Policy Policy Gradient: Importance Sampling, KL Regularization, and
+                  >Anatomy of Off-Policy Policy Gradient: Importance&nbsp;Sampling, KL Regularization, and
                   Baselines</a
                 >
               </h3>
@@ -172,13 +236,65 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
+            <details>
+              <summary>Key idea</summary>
+              <p>
+                We show when off-policy updates leave the optimal policy unchanged in expectation. One way to
+                achieve this combines KL regularization with a baseline computed from a group of responses.
+              </p>
+            </details>
           </article>
           <article>
+            <svg
+              class="plate states"
+              viewBox="0 0 240 150"
+              width="240"
+              height="150"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="240" height="150" fill="#e4eff3" />
+
+              <defs>
+                <g id="board" stroke="#236478" stroke-linejoin="round">
+                  <path d="M-82 0L0 35 82 0v5L0 40 -82 5Z" fill="#53949e" />
+                  <path d="M-82 0L0 35 82 0 0 -35Z" fill="#fffcf1" />
+                  <g transform="matrix(16.4 7 -16.4 7 0 -35)">
+                    <path
+                      d="M0 0h1v1H0ZM3 0h1v1H3ZM1 1h1v1H1ZM0 3h1v1H0ZM3 3h1v1H3ZM2 4h1v1H2ZM4 2h1v1H4Z"
+                      stroke="none"
+                      fill="#78babc"
+                    />
+                    <path d="M1 3h1v1H1ZM3 1h1v1H3Z" fill="#155671" stroke="none" />
+                    <path d="M0 1H5M0 2H5M0 3H5M0 4H5M1 0V5M2 0V5M3 0V5M4 0V5" stroke-width=".065" />
+                  </g>
+                </g>
+              </defs>
+              <g stroke="#7ca3af" stroke-width="1" stroke-dasharray="3 4">
+                <path d="M-5 61L240 166M-5 84L223 181M0 158L240 56M0 180L240 78M38 46V97M202 46V97" />
+              </g>
+              <g transform="translate(120 99)" opacity=".52"><use href="#board" /></g>
+              <g transform="translate(120 75)" opacity=".77"><use href="#board" /></g>
+              <g transform="translate(120 51)">
+                <g class="state-top">
+                  <use href="#board" />
+                  <path fill="#ffdda5" d="M-16.4 0L0 -7 16.4 0 0 7Z" />
+                  <g stroke="#b35226" stroke-linejoin="round" stroke-width="1.2" class="cell">
+                    <path fill="#ec733a" d="M-16.4 -14L0 -7 16.4 -14V0L0 7 -16.4 0Z" />
+                    <path fill="#ffc275" d="M-16.4 -14L0 -21 16.4 -14 0 -7Z" />
+                    <path d="M0 -7V7" />
+                  </g>
+                </g>
+              </g>
+              <path d="M45 20v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+              <path d="M199 114v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+            </svg>
             <div class="venue">Preprint <span>2026</span></div>
-            <div>
+            <div class="paper-info">
               <h3>
                 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.19987"
-                  >Breaking the Capability Ceiling of LLM Post-Training by Reintroducing Markov States</a
+                  >Breaking the Capability Ceiling of LLM <span>Post-Training</span> by Reintroducing Markov
+                  States</a
                 >
               </h3>
               <p><strong>Yurun Yuan</strong>, Tengyang Xie</p>
@@ -210,13 +326,87 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
+            <details>
+              <summary>Key idea</summary>
+              <p>
+                On logic puzzles, models learned to solve harder problems when we gave them a compact
+                description of the current state at each step. We also show how this can reduce the number of
+                training samples needed.
+              </p>
+            </details>
           </article>
           <article>
+            <svg
+              class="plate values"
+              viewBox="0 0 240 150"
+              width="240"
+              height="150"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="240" height="150" fill="#f7ecd6" />
+
+              <defs>
+                <path id="level" d="M-30 6C24 -39 26 51 95 15S185 -70 263 -7" />
+                <linearGradient id="depth" x2="0.4" y2="1">
+                  <stop stop-color="#f7ecd6" />
+                  <stop offset=".65" stop-color="#a8d4c8" />
+                  <stop offset="1" stop-color="#438b96" />
+                </linearGradient>
+              </defs>
+              <rect width="240" height="150" fill="url(#depth)" />
+              <g stroke="#226177" stroke-width="1.3" opacity=".72" transform="translate(16 -2)">
+                <use href="#level" x="-1" y="9" />
+                <use href="#level" x="-2" y="18" />
+                <use href="#level" x="-3" y="27" />
+                <use href="#level" x="-4" y="36" />
+                <use href="#level" x="-5" y="45" />
+                <use href="#level" x="-6" y="54" />
+                <use href="#level" x="-7" y="63" />
+                <use href="#level" x="-8" y="72" />
+                <use href="#level" x="-9" y="81" />
+                <use href="#level" x="-10" y="90" />
+                <use href="#level" x="-11" y="99" />
+                <use href="#level" x="-12" y="108" />
+                <use href="#level" x="-13" y="117" />
+                <use href="#level" x="-14" y="126" />
+                <use href="#level" x="-15" y="135" />
+                <use href="#level" x="-16" y="144" />
+                <use href="#level" x="-17" y="153" />
+                <use href="#level" x="-18" y="162" />
+                <use href="#level" x="-19" y="171" />
+                <use href="#level" x="-20" y="180" />
+                <use href="#level" x="-21" y="189" />
+                <use href="#level" x="-22" y="198" />
+              </g>
+              <g stroke-linejoin="round">
+                <path id="route" d="M24 122 68 84 107 98 143 53 175 71 211 27" />
+                <use href="#route" stroke="#fff9e6" stroke-width="8" />
+                <use href="#route" stroke="#d95f2f" stroke-width="3.5" />
+                <use href="#route" class="trace" stroke="#ffe095" stroke-width="3.5" />
+              </g>
+              <circle cx="24" cy="122" r="5" fill="#12495b" stroke="#fffaf0" stroke-width="2.2" />
+              <circle cx="68" cy="84" r="5" fill="#12495b" stroke="#fffaf0" stroke-width="2.2" />
+              <circle cx="107" cy="98" r="5" fill="#12495b" stroke="#fffaf0" stroke-width="2.2" />
+              <circle cx="143" cy="53" r="5" fill="#12495b" stroke="#fffaf0" stroke-width="2.2" />
+              <circle cx="175" cy="71" r="5" fill="#12495b" stroke="#fffaf0" stroke-width="2.2" />
+              <circle
+                cx="211"
+                cy="27"
+                r="14"
+                fill="#fff8eb"
+                fill-opacity=".5"
+                stroke="#dc642d"
+                stroke-width="1.6"
+              />
+              <circle cx="211" cy="27" r="8" fill="#eb703d" stroke="#fffaf0" stroke-width="2.2" />
+            </svg>
             <div class="venue">NeurIPS <span>2025</span></div>
-            <div>
+            <div class="paper-info">
               <h3>
                 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.15311"
-                  >Trajectory Bellman Residual Minimization: A Simple Value-Based Method for LLM Reasoning</a
+                  >Trajectory Bellman Residual Minimization: A&nbsp;Simple Value-Based Method for LLM
+                  Reasoning</a
                 >
               </h3>
               <p><strong>Yurun Yuan</strong>, Fan Chen, Zeyu Jia, Alexander Rakhlin, Tengyang Xie</p>
@@ -248,10 +438,64 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
+            <details>
+              <summary>Key idea</summary>
+              <p>
+                We use the language model’s own logits to estimate the value of each action. This lets us
+                train on complete reasoning traces with one rollout per prompt and no separate critic.
+              </p>
+            </details>
           </article>
           <article>
+            <svg
+              class="plate reflection"
+              viewBox="0 0 240 150"
+              width="240"
+              height="150"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="240" height="150" fill="#f6e9df" />
+
+              <circle cx="120" cy="75" r="59" fill="#fffbef" />
+              <path d="M0 75H240M120 0V150" stroke="#ba9375" stroke-dasharray="3 5" />
+              <g transform="translate(89 75) rotate(-33)" stroke="#17687b" stroke-width="1.5">
+                <ellipse rx="69" ry="23" transform="rotate(-12)" />
+                <ellipse rx="69" ry="26" transform="rotate(-9)" />
+                <ellipse rx="69" ry="29" transform="rotate(-6)" />
+                <ellipse rx="69" ry="32" transform="rotate(-3)" />
+                <ellipse rx="69" ry="35" transform="rotate(0)" />
+                <ellipse rx="69" ry="38" transform="rotate(3)" />
+                <ellipse rx="69" ry="41" transform="rotate(6)" />
+                <ellipse rx="69" ry="44" transform="rotate(9)" />
+                <ellipse rx="69" ry="47" transform="rotate(12)" />
+              </g>
+              <g transform="translate(151 75) rotate(33)" stroke="#d46839" stroke-width="1.5">
+                <ellipse rx="69" ry="23" transform="rotate(-12)" />
+                <ellipse rx="69" ry="26" transform="rotate(-9)" />
+                <ellipse rx="69" ry="29" transform="rotate(-6)" />
+                <ellipse rx="69" ry="32" transform="rotate(-3)" />
+                <ellipse rx="69" ry="35" transform="rotate(0)" />
+                <ellipse rx="69" ry="38" transform="rotate(3)" />
+                <ellipse rx="69" ry="41" transform="rotate(6)" />
+                <ellipse rx="69" ry="44" transform="rotate(9)" />
+                <ellipse rx="69" ry="47" transform="rotate(12)" />
+              </g>
+              <g class="exchange">
+                <circle cx="56" cy="97" r="9" fill="#11566a" stroke="#fffaf0" stroke-width="2.2" />
+                <circle cx="184" cy="53" r="9" fill="#eb703d" stroke="#fffaf0" stroke-width="2.2" />
+              </g>
+              <path
+                d="M120 60Q122 73 135 75Q122 77 120 90Q118 77 105 75Q118 73 120 60"
+                fill="#132f40"
+                stroke="#fffbef"
+                stroke-width="2"
+              />
+              <path d="M31 21v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+              <path d="M208 120v8m-4 -4h8" stroke="#336978" stroke-width="1.2" />
+            </svg>
             <div class="venue">ICML <span>2025</span></div>
-            <div>
+            <div class="paper-info">
               <h3>
                 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.08379"
                   >Reinforce LLM Reasoning through Multi-Agent Reflection</a
@@ -286,12 +530,21 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
+            <details>
+              <summary>Key idea</summary>
+              <p>
+                We train two models together. One proposes and revises solutions, while the other critiques
+                them. Both learn from feedback they generate during practice.
+              </p>
+            </details>
           </article>
         </div>
       </section>
+      <!-- Organization marks from github.com/bytedance and github.com/amzn. -->
       <section id="experience">
         <h2>Experience</h2>
-        <div class="row">
+        <div class="row institution">
+          <img src="assets/institutions/bytedance.png" loading="lazy" alt="" width="48" height="48" />
           <div>
             <h3>ByteDance Seed</h3>
             <p>Student Researcher · Code Generation</p>
@@ -302,7 +555,8 @@
           </div>
           <span>May – Aug 2026</span>
         </div>
-        <div class="row">
+        <div class="row institution">
+          <img src="assets/institutions/amazon.png" loading="lazy" alt="" width="48" height="48" />
           <div>
             <h3>Amazon</h3>
             <p>Applied Scientist Intern</p>
@@ -314,16 +568,19 @@
           <span>May – Aug 2025</span>
         </div>
       </section>
+      <!-- Crest from www.wisc.edu and USTC seal from en.wikipedia.org/wiki/File:Logo_of_University_of_Science_and_Technology_of_China.svg -->
       <section id="education">
         <h2>Education</h2>
-        <div class="row">
+        <div class="row institution">
+          <img src="assets/institutions/wisconsin.svg" loading="lazy" alt="" width="48" height="48" />
           <div>
             <h3>University of Wisconsin–Madison</h3>
             <p>PhD in Computer Science</p>
           </div>
           <span>2023 – 2028 (expected)</span>
         </div>
-        <div class="row">
+        <div class="row institution">
+          <img src="assets/institutions/ustc.svg" loading="lazy" alt="" width="48" height="48" />
           <div>
             <h3>University of Science and Technology of China</h3>
             <p>BS in Computer Science</p>

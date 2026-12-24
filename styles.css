@@ -348,25 +348,6 @@ h3 {
   line-height: 1.58;
   max-width: 565px;
 }
-article {
-  display: grid;
-  grid-template-columns: 15% 1fr auto;
-  gap: 24px;
-  padding: 28px 0;
-}
-article h3 {
-  max-width: 720px;
-}
-.venue {
-  font:
-    620 15px/1.5 DM,
-    Arial,
-    sans-serif;
-}
-.resources {
-  align-self: start;
-  margin-top: 1px;
-}
 @media (min-width: 1550px) {
   header {
     background-size: 1550px 100%;
@@ -392,13 +373,6 @@ article h3 {
   header {
     background-size: 107% 95%;
     background-position: left bottom;
-  }
-  article {
-    grid-template-columns: 120px auto;
-    gap: 10px 20px;
-  }
-  .resources {
-    grid-column: 2;
   }
 }
 @media (max-width: 940px) {
@@ -458,11 +432,6 @@ article h3 {
   }
   .identity {
     --photo: min(18vw, 95px);
-  }
-  article {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
   }
   .contact {
     margin-top: 20px;
@@ -659,5 +628,239 @@ header {
   .tracking .home-link {
     width: max-content !important;
     height: auto !important;
+  }
+}
+
+article {
+  display: grid;
+  grid-template-columns: clamp(152px, 17vw, 198px) 1fr auto;
+  grid-template-areas:
+    "art venue resources"
+    "art info info"
+    "art idea idea";
+  align-content: start;
+  gap: 7px clamp(20px, 2.4vw, 34px);
+  padding: 26px 0;
+}
+.plate {
+  grid-area: art;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.paper-info {
+  grid-area: info;
+  max-width: 775px;
+}
+.paper-info h3 {
+  text-wrap: balance;
+}
+.paper-info h3 span {
+  white-space: nowrap;
+}
+.paper-info p {
+  margin-top: 5px;
+}
+.venue {
+  grid-area: venue;
+  font:
+    640 14px/1.65 DM,
+    Arial,
+    sans-serif;
+}
+.resources {
+  grid-area: resources;
+}
+details {
+  grid-area: idea;
+}
+summary {
+  display: flex;
+  gap: 7px;
+  width: fit-content;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 580;
+  font-size: 14px;
+  color: var(--accent);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+details p {
+  max-width: 690px;
+  padding-left: 14px;
+  border-left: 2px solid #dda068;
+  margin-top: 10px;
+}
+.institution {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  column-gap: 22px;
+  align-items: start;
+}
+.institution img {
+  object-fit: contain;
+  justify-self: center;
+}
+.institution span {
+  padding-top: 3px;
+}
+nav a[href^="#"] {
+  position: relative;
+}
+nav a[href^="#"]:hover {
+  text-decoration: none;
+}
+nav a[href^="#"]::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+}
+nav a:is([aria-current], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+@media (max-width: 760px) {
+  .institution {
+    grid-template-columns: 40px 1fr;
+    column-gap: 15px;
+  }
+  .institution img {
+    width: 40px;
+    height: 40px;
+  }
+  .institution span {
+    grid-column: 2;
+    padding: 0;
+  }
+  article {
+    grid-template-columns: 134px 1fr auto;
+    gap: 8px 16px;
+    padding: 22px 0;
+  }
+}
+@media (max-width: 610px) {
+  article {
+    grid-template-columns: min(32vw, 140px) 1fr;
+    grid-template-areas:
+      "art venue"
+      "art resources"
+      "info info"
+      "idea idea";
+    gap: 8px 20px;
+  }
+  .plate {
+    margin-top: 0;
+  }
+  .venue {
+    align-self: end;
+  }
+  .resources {
+    align-self: start;
+    gap: 14px;
+  }
+  .paper-info {
+    margin-top: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a::after,
+  summary::after {
+    transition: transform 220ms ease;
+  }
+  .resources svg,
+  .cv svg {
+    transition: transform 200ms ease;
+  }
+  :is(.resources a, .cv):is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+  details[open] p {
+    animation: unfold 220ms ease-out;
+  }
+  .playing .traveler {
+    offset-path: path("M28 107C122 107 117 46 165 46");
+    offset-anchor: 165px 46px;
+    animation: along 1200ms ease-in-out both;
+  }
+  .playing .state-top {
+    animation: lift 1200ms ease-in-out;
+  }
+  .playing .cell {
+    animation: lift 950ms 130ms ease-in-out;
+  }
+  .playing .trace {
+    stroke-dasharray: 42 300;
+    animation: follow 1200ms ease-in-out;
+  }
+  .playing .exchange {
+    transform-origin: 120px 75px;
+    animation: reflect 1200ms ease-in-out;
+  }
+}
+.trace {
+  opacity: 0;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes along {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes lift {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes follow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 42;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -280;
+  }
+}
+@keyframes reflect {
+  50% {
+    transform: rotate(-18deg) scale(0.72);
   }
 }

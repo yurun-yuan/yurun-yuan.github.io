@@ -33,7 +33,7 @@ body {
   background: var(--ink);
   color: var(--paper);
   padding: 10px;
-  z-index: 3;
+  z-index: 30;
 }
 .skip:focus {
   top: 0;
@@ -91,8 +91,15 @@ footer,
 .row {
   justify-content: space-between;
 }
+:root {
+  --nav-height: 84px;
+  --compact-height: 68px;
+  --compact-photo: 40px;
+  --compact-name: 26px;
+  --compact-gap: 12px;
+}
 .bar {
-  height: 84px;
+  height: var(--nav-height);
 }
 nav,
 .contact,
@@ -190,8 +197,12 @@ footer {
   .wrap {
     width: 89%;
   }
-  .bar {
-    height: 70px;
+  :root {
+    --nav-height: 70px;
+    --compact-height: 60px;
+    --compact-photo: 34px;
+    --compact-name: 22px;
+    --compact-gap: 10px;
   }
   nav,
   .contact,
@@ -270,15 +281,25 @@ header {
   width: 55%;
   max-width: 580px;
 }
-.identity {
+.home-link {
   display: flex;
   align-items: center;
+  gap: inherit;
+  width: max-content;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.home-link:hover {
+  text-decoration: none;
+}
+.identity {
+  --photo: 98px;
   gap: 24px;
   margin-bottom: 26px;
 }
 .portrait {
-  width: 98px;
-  height: 98px;
+  width: var(--photo);
+  height: var(--photo);
   border-radius: 50%;
   box-shadow:
     0 0 0 3px #faf8f1,
@@ -349,9 +370,8 @@ article h3 {
     gap: 16px;
     font-size: 14px;
   }
-  .portrait {
-    width: 80px;
-    height: 80px;
+  .identity {
+    --photo: 80px;
   }
   header {
     background-size: 107% 95%;
@@ -420,11 +440,8 @@ article h3 {
   h3 {
     font-size: 22px;
   }
-  .portrait {
-    width: 18vw;
-    height: 18vw;
-    max-width: 95px;
-    max-height: 95px;
+  .identity {
+    --photo: min(18vw, 95px);
   }
   article {
     display: flex;
@@ -476,9 +493,8 @@ article h3 {
   .intro {
     width: 53%;
   }
-  .portrait {
-    height: 70px;
-    width: 70px;
+  .identity {
+    --photo: 70px;
   }
   h1 {
     font-size: 46px;
@@ -531,5 +547,103 @@ article h3 {
 @media (max-width: 760px) {
   .intro p {
     font-size: 16.5px;
+  }
+}
+
+/* Keep the original space in the introduction while the identity travels. */
+html {
+  scroll-padding-top: var(--compact-height);
+}
+header {
+  padding-top: var(--nav-height);
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: #faf8f1;
+}
+.topbar .bar {
+  height: var(--bar-height, var(--nav-height));
+}
+.tracking .topbar {
+  background: transparent;
+}
+.tracking .topbar::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: rgb(250 248 241 / 95%);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 1px 0 #14374a14,
+    0 6px 22px #14374a0a;
+  opacity: var(--surface, 0);
+}
+.tracking .bar {
+  border-color: rgb(20 55 74 / var(--rule, 0.15));
+}
+.tracking .identity {
+  height: var(--photo);
+}
+.tracking .home-link {
+  position: fixed;
+  z-index: 11;
+  top: 0;
+  border-radius: 5px;
+}
+.tracking .home-link > * {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform-origin: left center;
+}
+@media (max-width: 560px) {
+  :root {
+    --compact-photo: 31px;
+    --compact-name: 20px;
+    --compact-gap: 9px;
+  }
+}
+@media (max-width: 370px), (min-width: 451px) and (max-width: 520px) {
+  nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .cv {
+    padding-inline: 10px;
+  }
+  :root {
+    --compact-photo: 28px;
+    --compact-name: 18px;
+    --compact-gap: 7px;
+  }
+}
+
+.tracking .home-link.behind-nav {
+  z-index: 9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracking .topbar {
+    background: #faf8f1;
+  }
+}
+@media print {
+  header {
+    padding-top: 0;
+  }
+  .topbar {
+    display: none;
+  }
+  .tracking .home-link,
+  .tracking .home-link > * {
+    position: static;
+    transform: none !important;
+  }
+  .tracking .home-link {
+    width: max-content !important;
+    height: auto !important;
   }
 }

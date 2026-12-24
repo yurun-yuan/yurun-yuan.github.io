@@ -1,0 +1,535 @@
+@font-face {
+  font-family: DM;
+  src: url(assets/dm-sans.woff2);
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  font:
+    16px/1.65 DM,
+    Arial,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  width: min(86%, 1090px);
+  margin: auto;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px;
+  z-index: 3;
+}
+.skip:focus {
+  top: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+a:hover,
+p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+p a,
+.contact,
+.resources,
+.venue,
+footer a {
+  color: var(--accent);
+}
+p {
+  color: var(--sub);
+}
+p + p {
+  margin-top: 0.85em;
+}
+strong {
+  color: var(--ink);
+  font-weight: 640;
+}
+svg {
+  width: 1.27em;
+  height: 1.27em;
+  flex: none;
+}
+.bar,
+nav,
+.contact,
+.resources,
+footer,
+.cv,
+.contact a,
+.resources a,
+.row {
+  display: flex;
+  align-items: center;
+}
+.bar,
+footer,
+.row {
+  justify-content: space-between;
+}
+.bar {
+  height: 84px;
+}
+nav,
+.contact,
+.resources,
+.cv,
+footer {
+  font-size: 15px;
+  font-weight: 550;
+}
+nav {
+  gap: 34px;
+}
+.contact {
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.contact a,
+.cv {
+  gap: 7px;
+}
+.cv svg,
+.resources svg {
+  width: 1em;
+  height: 1em;
+}
+.resources {
+  gap: 18px;
+  font-size: 14px;
+}
+.resources a {
+  gap: 4px;
+}
+section {
+  margin: 52px 0;
+  scroll-margin-top: 30px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+h2 {
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  font-weight: 630;
+}
+article,
+.row,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+article p,
+.row p {
+  font-size: 15px;
+  margin-top: 8px;
+}
+.row {
+  gap: 18px;
+  align-items: baseline;
+}
+.row > div {
+  max-width: 720px;
+}
+.row span {
+  font-size: 14px;
+  flex: none;
+  color: var(--sub);
+}
+#teaching > p {
+  margin-bottom: 18px;
+}
+#teaching h3 {
+  font:
+    550 16px/1.4 DM,
+    sans-serif;
+}
+#teaching .row {
+  padding: 16px 0;
+}
+footer {
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 56px auto 12px;
+}
+.portrait {
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 89%;
+  }
+  .bar {
+    height: 70px;
+  }
+  nav,
+  .contact,
+  .cv,
+  footer {
+    font-size: 14px;
+  }
+  nav {
+    gap: 18px;
+  }
+  nav a[href="#teaching"] {
+    display: none;
+  }
+  section {
+    margin: 36px 0;
+  }
+  .row {
+    display: grid;
+    gap: 8px;
+  }
+  article,
+  .row {
+    padding: 20px 0;
+  }
+  .contact {
+    gap: 12px 18px;
+  }
+}
+@media (max-width: 450px) {
+  nav a[href="#experience"] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+h1 {
+  word-spacing: 0.07em;
+}
+.intro p a {
+  white-space: nowrap;
+}
+h3,
+p {
+  text-wrap: pretty;
+}
+
+@font-face {
+  font-family: News;
+  src: url(assets/newsreader.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --paper: #fffefb;
+  --ink: #142f40;
+  --sub: #354a54;
+  --line: #d7ddda;
+  --accent: #14657a;
+}
+header {
+  background: #faf8f1 url(assets/madison.webp) right bottom/100% 100% no-repeat;
+}
+.bar {
+  border-bottom: 1px solid #14374a26;
+}
+.cv {
+  border: 1px solid #23495680;
+  padding: 6px 15px;
+  border-radius: 30px;
+}
+.intro {
+  padding: 51px 0 58px;
+  width: 55%;
+  max-width: 580px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.portrait {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #faf8f1,
+    0 0 0 4px #244e5540;
+}
+h1,
+h2,
+h3 {
+  font-family: News, Georgia, serif;
+}
+h1 {
+  font-size: clamp(54px, 5.7vw, 82px);
+  line-height: 1;
+  font-weight: 475;
+  letter-spacing: -0.052em;
+  padding-top: 10px;
+}
+h2 {
+  font-size: 39px;
+  font-weight: 480;
+  letter-spacing: -0.04em;
+}
+h3 {
+  font-size: 24px;
+  font-weight: 530;
+  line-height: 1.22;
+}
+.intro p {
+  font-size: 18px;
+  line-height: 1.58;
+  max-width: 565px;
+}
+article {
+  display: grid;
+  grid-template-columns: 15% 1fr auto;
+  gap: 24px;
+  padding: 28px 0;
+}
+article h3 {
+  max-width: 720px;
+}
+.venue {
+  font:
+    620 15px/1.5 DM,
+    Arial,
+    sans-serif;
+}
+.resources {
+  align-self: start;
+  margin-top: 1px;
+}
+@media (min-width: 1550px) {
+  header {
+    background-size: 1550px 100%;
+    background-position: calc(50% + 0px) bottom;
+    max-width: 1550px;
+    margin: auto;
+  }
+}
+@media (max-width: 1160px) {
+  .intro {
+    width: 58%;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+  .contact {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .portrait {
+    width: 80px;
+    height: 80px;
+  }
+  header {
+    background-size: 107% 95%;
+    background-position: left bottom;
+  }
+  article {
+    grid-template-columns: 120px auto;
+    gap: 10px 20px;
+  }
+  .resources {
+    grid-column: 2;
+  }
+}
+@media (max-width: 940px) {
+  .intro {
+    width: 62%;
+  }
+  header {
+    background-size: auto 79%;
+    background-position: left 3vw bottom;
+  }
+  .contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 12px 32px;
+  }
+  .identity {
+    gap: 16px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    background-size: 175% auto;
+    background-position: right bottom;
+    padding-bottom: 51%;
+    position: relative;
+  }
+  header:before {
+    content: "";
+    position: absolute;
+    inset: auto 0 38vw;
+    height: 26vw;
+    background: linear-gradient(#faf8f1, transparent);
+    pointer-events: none;
+  }
+  header .wrap {
+    position: relative;
+  }
+  .intro {
+    padding: 32px 0 0;
+    width: auto;
+  }
+  .identity {
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(39px, 10.9vw, 60px);
+  }
+  h2 {
+    font-size: 33px;
+  }
+  h3 {
+    font-size: 22px;
+  }
+  .portrait {
+    width: 18vw;
+    height: 18vw;
+    max-width: 95px;
+    max-height: 95px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .contact {
+    margin-top: 20px;
+  }
+}
+@media (min-width: 761px) {
+  header {
+    background-image: linear-gradient(90deg, #faf8f1 44%, transparent 64%), url(assets/madison.webp);
+    background-size:
+      100% 100%,
+      100% auto;
+    background-position: right bottom;
+  }
+  .intro {
+    width: 51%;
+    max-width: 540px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  header {
+    background-size:
+      100% 100%,
+      116% auto;
+    background-image: linear-gradient(90deg, #faf8f1 46%, transparent 66%), url(assets/madison.webp);
+  }
+  .intro {
+    padding: 36px 0;
+    width: 52%;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .identity {
+    margin-bottom: 18px;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  header {
+    background-size:
+      100% 100%,
+      132% auto;
+    background-image: linear-gradient(90deg, #faf8f1 47%, transparent 65%), url(assets/madison.webp);
+  }
+  .intro {
+    width: 53%;
+  }
+  .portrait {
+    height: 70px;
+    width: 70px;
+  }
+  h1 {
+    font-size: 46px;
+  }
+}
+@media (min-width: 1450px) {
+  header {
+    background-size:
+      100% 100%,
+      100% 100%;
+  }
+}
+
+.bar {
+  justify-content: flex-end;
+}
+.intro p {
+  line-height: 1.53;
+}
+.intro p + p {
+  margin-top: 0.75em;
+}
+@media (min-width: 761px) {
+  .intro {
+    padding: 38px 0 44px;
+  }
+  .identity {
+    margin-bottom: 22px;
+  }
+  .contact {
+    margin-top: 22px;
+  }
+}
+@media (min-width: 1121px) {
+  .intro {
+    width: 52%;
+    max-width: 562px;
+  }
+  .intro p {
+    font-size: 17.5px;
+  }
+}
+@media (min-width: 1450px) {
+  header {
+    background-size:
+      100% 100%,
+      100% auto;
+  }
+}
+@media (max-width: 760px) {
+  .intro p {
+    font-size: 16.5px;
+  }
+}

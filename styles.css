@@ -579,22 +579,24 @@ header {
   top: 0;
   border-radius: 5px;
 }
-/* At rest, let the browser carry the identity along with the rubber band. */
+/* Keep the identity pinned to the moving introduction while at the top. */
 .tracking .home-link.at-top {
   position: absolute;
+  transform-origin: 20% center;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .tracking .home-link {
-    transform-origin: 20% center;
-    scale: var(--stretch, 1);
-    transition: scale 430ms cubic-bezier(0.2, 0.88, 0.3, 1.07);
+/* Avoid a second compositor bounce when the browser hides its pull distance. */
+@media (hover: hover) and (pointer: fine) {
+  html.elastic-top {
+    overscroll-behavior-y: none;
   }
-  .tracking .home-link.pulling {
-    transition: scale 85ms ease-out;
-  }
-  .tracking .home-link.native-pull {
-    transition: none;
-  }
+}
+.elastic-top .madison {
+  background-color: var(--sky);
+}
+.elastic-top header > .wrap,
+.elastic-top .madison,
+.elastic-top main {
+  translate: var(--pull, none);
 }
 .tracking .home-link > * {
   position: absolute;

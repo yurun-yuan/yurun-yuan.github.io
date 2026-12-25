@@ -29,6 +29,7 @@
   }
 
   function measure() {
+    resetPull();
     const rect = slot.getBoundingClientRect();
     const style = getComputedStyle(slot);
     const px = (prop) => parseFloat(style.getPropertyValue(prop));
@@ -71,82 +72,113 @@
     draw();
   }
 
-  let wheelPull = 0,
-    releaseTimer,
+  // WebKit exposes the rubber-band distance directly through negative scrollY.
+  // Where scrollY is clamped, move the page and scale the identity together.
+  const root = document.documentElement;
+  const nativeBounce =
+    navigator.vendor === "Apple Computer, Inc." || CSS.supports("-webkit-touch-callout", "none");
+  const limit = 118;
+  let pull = 0,
+    velocity = 0,
+    springFrame,
+    previousTime,
     touchStart;
-  function stretch(amount, native = false) {
-    const growth = layout.maxGrowth * (1 - Math.exp(-amount / 85));
-    home.classList.toggle("native-pull", native);
-    home.classList.toggle("pulling", !native);
-    home.style.setProperty("--stretch", 1 + growth);
+
+  function renderPull(pixels, native = false) {
+    pull = pixels;
+    if (!native && pixels > 0) {
+      document.body.style.setProperty("--pull", `0 ${pixels}px`);
+    } else {
+      document.body.style.removeProperty("--pull");
+    }
+    home.style.scale = pixels ? String(1 + layout.maxGrowth * Math.min(pixels / limit, 1)) : "";
   }
 
-  function release() {
-    clearTimeout(releaseTimer);
-    wheelPull = 0;
-    home.classList.remove("native-pull", "pulling");
-    home.style.removeProperty("--stretch");
+  function resetPull() {
+    if (springFrame === undefined && !pull && !velocity && touchStart === undefined) return;
+    cancelAnimationFrame(springFrame);
+    springFrame = touchStart = undefined;
+    velocity = 0;
+    renderPull(0);
   }
 
-  // Some browsers report zero throughout the bounce. Observe the gesture
-  // passively there, leaving scrolling, zoom and pull-to-refresh to the browser.
-  window.addEventListener(
-    "wheel",
-    (event) => {
-      if (
-        scrollY !== 0 ||
-        reduced.matches ||
-        event.ctrlKey ||
-        event.deltaY >= 0 ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      )
-        return;
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-      wheelPull = Math.min(420, wheelPull - event.deltaY * unit * 0.55);
-      stretch(wheelPull);
-      clearTimeout(releaseTimer);
-      releaseTimer = setTimeout(release, 110);
-    },
-    { passive: true },
-  );
+  // Critically damped motion, integrated with elapsed time so the return is
+  // identical at 60 and 120 Hz. A wheel impulse starts settling immediately.
+  function settle(now) {
+    springFrame = undefined;
+    if (scrollY !== 0 || reduced.matches) return resetPull();
+    const t = Math.max(0, now - previousTime) / 48;
+    previousTime = now;
+    const decay = Math.exp(-t);
+    const change = (velocity + pull) * t;
+    const next = (pull + change) * decay;
+    velocity = (velocity - change) * decay;
+    if (next < 0.05 && Math.abs(velocity) < 0.05) {
+      velocity = 0;
+      renderPull(0);
+      return;
+    }
+    renderPull(next);
+    springFrame = requestAnimationFrame(settle);
+  }
 
-  function endTouch() {
+  function startSpring() {
+    if (springFrame) return;
+    previousTime = performance.now();
+    springFrame = requestAnimationFrame(settle);
+  }
+
+  function wheel(event) {
+    if (
+      scrollY !== 0 ||
+      reduced.matches ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.deltaY >= 0 ||
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+    )
+      return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const resistance = Math.max(0, 1 - pull / limit);
+    velocity = Math.min(velocity - event.deltaY * unit * 0.85 * resistance, 2 * (limit - pull));
+    startSpring();
+  }
+
+  function touch(event) {
+    if (scrollY !== 0 || reduced.matches || event.touches.length !== 1) return resetPull();
+    const y = event.touches[0].clientY;
+    if (event.type === "touchstart" || touchStart === undefined) {
+      resetPull();
+      touchStart = y;
+      return;
+    }
+    touchStart = Math.min(touchStart, y);
+    renderPull(limit * (1 - Math.exp(-(y - touchStart) / (limit * 2))));
+  }
+
+  function releaseTouch() {
     touchStart = undefined;
-    if (scrollY >= 0) release();
+    if (pull) startSpring();
   }
-  window.addEventListener(
-    "touchstart",
-    (event) => {
-      if (event.touches.length === 1 && scrollY === 0) touchStart = event.touches[0].clientY;
-      else endTouch();
-    },
-    { passive: true },
-  );
-  window.addEventListener(
-    "touchmove",
-    (event) => {
-      if (reduced.matches || scrollY !== 0 || event.touches.length !== 1) return;
-      const y = event.touches[0].clientY;
-      touchStart = Math.min(touchStart ?? y, y);
-      if (y > touchStart) stretch((y - touchStart) * 0.7);
-      else if (home.classList.contains("pulling")) release();
-    },
-    { passive: true },
-  );
-  window.addEventListener("touchend", endTouch);
-  window.addEventListener("touchcancel", endTouch);
-  window.addEventListener("blur", endTouch);
+
+  if (!nativeBounce) {
+    window.addEventListener("wheel", wheel, { passive: true });
+    window.addEventListener("touchstart", touch, { passive: true });
+    window.addEventListener("touchmove", touch, { passive: true });
+    window.addEventListener("touchend", releaseTouch);
+    window.addEventListener("touchcancel", releaseTouch);
+  }
+  window.addEventListener("blur", resetPull);
 
   function draw() {
     frame = 0;
     highlightSection();
     const m = layout;
+    root.classList.toggle("elastic-top", !nativeBounce && !reduced.matches && scrollY === 0);
     if (scrollY < 0 && !reduced.matches) {
-      clearTimeout(releaseTimer);
-      stretch(-scrollY, true);
-    } else if (home.classList.contains("native-pull") || scrollY > 0 || reduced.matches) {
-      if (home.style.getPropertyValue("--stretch")) release();
-      touchStart = undefined;
+      renderPull(-scrollY, true);
+    } else if (scrollY > 0 || reduced.matches || (pull && !springFrame && touchStart === undefined)) {
+      resetPull();
     }
     const distance = m.travel * 1.12;
     const y = Math.max(0, Math.min(scrollY, distance));

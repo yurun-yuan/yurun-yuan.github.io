@@ -260,8 +260,32 @@ footer {
 h1 {
   word-spacing: 0.07em;
 }
-.intro p a {
+.intro p a,
+.affiliation {
   white-space: nowrap;
+}
+.affiliation img {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: -0.16em;
+  margin-right: 0.26em;
+}
+.affiliation .crest {
+  width: 0.83em;
+  height: 1.25em;
+  vertical-align: -0.27em;
+}
+.affiliation .seal {
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -0.22em;
+}
+.affiliation .amazon {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.3em;
+  margin: 0 0.05em 0 -0.1em;
 }
 h3,
 p {

@@ -25,7 +25,7 @@
     <script defer src="email.js"></script>
     <script defer src="header.js?v=6"></script>
     <script defer src="papers.js?v=3"></script>
-    <script defer src="madison.js?v=2"></script>
+    <script defer src="madison.js?v=3"></script>
     <noscript
       ><style>
         .idea-toggle {
@@ -131,62 +131,27 @@
               </g>
             </g>
           </g>
-          <!-- A clearing between the trees and the water. -->
-          <path
-            fill="#285465"
-            d="M1228 394Q1240 391 1245 391Q1251 386 1256 389L1289 387L1321 385L1440 389V403H1301L1291 399L1244 398Z"
-          />
-          <path fill="#557877" d="M1236 393Q1264 387 1309 389L1332 392L1319 395H1266Z" />
-          <path stroke="#b6ab7c" d="M1242 393l40-1m5 1h24" opacity=".7" />
-          <path stroke="#44727b" stroke-width="2" d="M1249 401h32m39 6h42m-86-4h36m89 3h39" />
+          <!-- A bend in the road, glimpsed through the pines. -->
           <defs>
-            <g id="player" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cy="-.2" rx="8" ry="1" fill="#264d59" />
-              <path d="M-2-8L-4-3L-6 0M0-8L4-5L5 0" stroke="#99b1aa" stroke-width="1.8" />
-              <path d="M-3-10L-4-6L1-6L2-10" fill="#18394d" />
-              <path d="M-2-13L-5-11L-6-13" stroke="#c9a686" stroke-width="1.4" />
-              <path d="M-3-9L-2-15L2-16L2-9Z" fill="currentColor" />
-              <circle cx="1" cy="-18" r="2.2" fill="#dfb68b" />
-              <path d="M-1-17Q-3-21 1-21Q3-21 3.6-19L1-19L0-17Z" fill="#102f40" />
-              <path stroke="#ced2ba" stroke-width="1.3" d="M-7 0h2M5 0h2" />
-            </g>
-            <g id="racket">
+            <linearGradient id="bend">
+              <stop stop-color="#527976" stop-opacity="0" />
+              <stop offset=".46" stop-color="#749288" stop-opacity=".62" />
+              <stop offset="1" stop-color="#355d68" stop-opacity="0" />
+            </linearGradient>
+            <g id="fir" fill="currentColor">
+              <path d="M-1 0L0-60L1.5 0Z" />
               <path
-                d="M1-14L4-13L7-16"
-                stroke="#d7ae88"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path d="M6-15L10-19" stroke="currentColor" stroke-width="1" />
-              <ellipse
-                cx="11"
-                cy="-20"
-                rx="1.8"
-                ry="2.65"
-                transform="rotate(40 11 -20)"
-                stroke="currentColor"
-                stroke-width="1"
+                d="M0-65L-1-55L-3-50L-1-51L-5-43L-2-45L-6-37L-3-38L-7-32L-4-33L-8-25L-5-26L-10-19L-5-20L-11-12L-7-13L-12-6L0-10L11-7L7-12L12-11L6-19L10-17L5-25L9-24L4-32L7-31L3-39L5-38L2-46L4-45L1-53L3-52Z"
               />
             </g>
+            <clipPath id="kona-glass">
+              <path d="M26-24L41-34Q45-36 55-36L82-34L90-27L74-25Z" />
+            </clipPath>
           </defs>
-          <g opacity=".88">
-            <g transform="translate(1260 393) scale(.9)" color="#bf704a">
-              <use href="#player" />
-              <use class="racket" color="#214858" href="#racket" />
-            </g>
-            <g transform="translate(1317 393) scale(-.9 .9)" color="#bed0c6">
-              <use href="#player" />
-              <use class="racket" color="#e3d7b2" href="#racket" />
-            </g>
-            <g class="shuttle" transform="translate(1288.5 358)">
-              <path fill="#fff5d5" d="M0-.8L-3-1.8V1.8L0 .8Z" />
-              <circle r="1" fill="#ffce8a" />
-            </g>
-          </g>
-          <!-- White 2025 Hyundai Kona under the pines. -->
-          <path fill="#476979" d="M1330 394L1440 392V399H1343Z" />
-          <g transform="translate(1361 396) scale(.45)" opacity=".86">
+          <path fill="url(#bend)" d="M1309 393Q1323 373 1379 369T1441 354V364Q1428 370 1384 374T1309 393" />
+          <path d="M1326 383Q1344 376 1360 374M1400 370L1411 369" stroke="#a49e76" opacity=".5" />
+          <!-- White 2025 Hyundai Kona. -->
+          <g transform="translate(1356 374) rotate(-4) scale(.35)" opacity=".75">
             <ellipse cx="49" rx="54" ry="4" fill="#163d50" />
             <path
               fill="#e2e8df"
@@ -207,18 +172,139 @@
               <circle cx="20" cy="-8" r="4" />
               <circle cx="81" cy="-8" r="4" />
             </g>
-            <g class="headlights" opacity="0">
-              <path fill="#ffdc91" opacity=".28" d="M5-15L-78-4L-62 1L5-10Z" />
-              <ellipse cx="4" cy="-14" rx="26" ry="15" fill="url(#sunlight)" />
-              <path stroke="#fff7d0" stroke-width="3" d="M2-20H16M3-15H9" />
-              <path stroke="#ffad72" stroke-width="3" d="M91-21H98" />
-              <path stroke="#ffe7ab" stroke-width="2.5" d="M-10 22H12M-14 28H3M-9 34H0" />
+            <g clip-path="url(#kona-glass)">
+              <path
+                class="windshield"
+                fill="#ffe3a9"
+                opacity=".12"
+                d="M38-22L46-37H55L47-22ZM51-22L59-37H62L54-22Z"
+              />
             </g>
           </g>
           <path
-            fill="#173f50"
-            d="M1322 399q0-8 6-6q1-9 7-5q6-8 8 4q6-5 8 2q6-4 9 5ZM1399 400q4-9 9-6q5-9 9-4q8-12 11-3q4-4 12-4v17Z"
+            fill="#163c50"
+            d="M1300 401L1320 390L1321 386L1330 387L1339 381L1342 383L1351 378L1357 380L1364 375L1371 377L1377 376L1379 375L1387 374L1390 371L1401 364L1414 368L1440 354V403Z"
           />
+          <g color="#10364a">
+            <use href="#fir" transform="translate(1348 386) scale(.7 .8)" />
+            <use href="#fir" transform="translate(1355 380) scale(.42 .53)" />
+            <g class="boughs">
+              <use href="#fir" transform="translate(1396 384) scale(1.14 1.36)" />
+              <use href="#fir" transform="translate(1407 373) scale(.7 .81)" />
+              <use href="#fir" transform="translate(1429 385) scale(1.85 2.34)" />
+            </g>
+          </g>
+          <path
+            fill="#10364a"
+            d="M1310 402L1338 390L1354 388L1374 382L1375 379L1385 380L1393 376L1401 377L1425 370L1441 372V402Z"
+          />
+          <!-- The grassy tip of the point catches the last light. -->
+          <path
+            fill="#285665"
+            d="M1183 415L1205 411L1209 408L1244 405L1261 403L1263 400L1287 400L1299 396L1333 399L1344 394L1355 396L1377 389L1417 396L1440 389V415L1396 418L1369 416L1338 421L1287 420L1259 417Z"
+          />
+          <path fill="#48736f" d="M1193 414L1233 405L1262 407L1306 403L1368 409L1324 416L1250 416Z" />
+          <path fill="#909a74" d="M1202 411L1238 406L1329 408L1310 413L1224 414Z" />
+          <path stroke="#d4b581" stroke-width=".9" d="M1212 411l28-1 51 .5m-66 2h47m11-.5h29" opacity=".8" />
+          <path
+            fill="#173f51"
+            d="M1191 416L1225 414L1232 416L1252 413L1262 416L1304 416L1326 414L1330 411L1340 414L1351 412L1356 409L1366 410L1375 405L1392 405L1408 402L1418 404L1440 398V416L1391 418L1379 421L1294 421L1268 418Z"
+          />
+          <path
+            fill="#306070"
+            d="M1200 416l12-3 16 3ZM1230 417l6-3 6 3ZM1273 420l12-4 8 4ZM1342 421l12-6 20 6ZM1401 418l15-4 12 4Z"
+          />
+          <path
+            fill="#285369"
+            opacity=".48"
+            d="M1188 416l62-1 11 3ZM1248 420l45-2 54 4ZM1280 425l78-3 35 3ZM1375 421l65-6v7ZM1314 429l25-2 36 2ZM1375 430l65-5v3Z"
+          />
+          <path stroke="#e4c89b" opacity=".75" d="M1192 418h24m4 2h29m20 2h15m-73 1h17" />
+          <g color="#14394b">
+            <use href="#fir" transform="translate(1342 412) scale(.39 .44)" />
+            <use href="#fir" transform="translate(1358 412) scale(.79 .83)" />
+            <use href="#fir" transform="translate(1372 408) scale(.54 .58)" />
+            <use href="#fir" transform="translate(1407 410) scale(.88 1.09)" />
+            <use href="#fir" transform="translate(1420 410) scale(.49 .74)" />
+          </g>
+          <!-- Jump smash and forehand retrieval. Both poses pivot about their hitting shoulders. -->
+          <g transform="translate(1270 411) scale(.86) translate(-1270 -411)">
+            <g transform="translate(1229 411)" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="3" rx="10" ry="1" fill="#365e5c" />
+              <g class="jumper" transform="translate(0 -16)">
+                <g class="trailing-leg" transform="rotate(30)">
+                  <path stroke="#305362" stroke-width="2.2" d="M-1 0L-2 5L-6 8" />
+                  <path stroke="#153b50" stroke-width="3.4" d="M-1 0L-1.7 3" />
+                  <path stroke="#1f4353" stroke-width="1.8" d="M-6 8L-4 9" />
+                </g>
+                <g class="leading-leg" transform="rotate(-32)">
+                  <path stroke="#875746" stroke-width="2.1" d="M1 0L4 4L2 9" />
+                  <path stroke="#153b50" stroke-width="3.5" d="M.7 0L3 3" />
+                  <path stroke="#173b51" stroke-width="1.8" d="M2 9L4.4 9.45" />
+                </g>
+                <path class="balance" stroke="#8c5745" stroke-width="1.6" d="M1-6L5-3L7-6" />
+                <path fill="#1f4e5d" d="M-2 1L-3-6L-2-8L2-7L2 0Z" />
+                <path fill="#d78656" d="M-2-7L1-7L2-5L-2-2Z" />
+                <circle cx=".4" cy="-9.2" r="1.95" fill="#ad7052" />
+                <path
+                  transform="translate(-.6 0)"
+                  fill="#12354b"
+                  d="M-.5-8Q-3-11 0-11.4L2.7-11.9L2.6-10L.5-9.6Z"
+                />
+                <g transform="translate(1.6 -7.2)">
+                  <g class="smash" transform="rotate(41)">
+                    <path stroke="#724635" stroke-width="1.7" d="M0 0V-4" />
+                    <g class="elbow" transform="rotate(0 0 -4)">
+                      <path stroke="#91563a" stroke-width="1.65" d="M0-4L1-8" />
+                      <path stroke="#1d4352" d="M.7-7L3-12" />
+                      <ellipse
+                        cx="4"
+                        cy="-14"
+                        rx="1.7"
+                        ry="2.55"
+                        transform="rotate(25 4 -14)"
+                        stroke="#173e51"
+                        stroke-width="1.1"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(1311 411)" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse rx="14" ry="1" fill="#365e5c" />
+              <path stroke="#bf926d" stroke-width="2" d="M-6-.8L-5-6L1-7L10-.9" />
+              <path stroke="#193d51" stroke-width="3.4" d="M-3-6.4L1-7L4-4.8" />
+              <path stroke="#e8dcbb" stroke-width="1.6" d="M-8-.6h2M10-.9l1.5-1.6" />
+              <g transform="translate(1 -7)">
+                <g class="receiver">
+                  <path stroke="#c58d69" stroke-width="1.6" d="M-4-4L1-6L5-9" />
+                  <path fill="#e0d7b8" d="M2-1L-1 2L-7-2L-6-6L-3-5Z" />
+                  <path fill="#7db2b1" d="M0 0L-1 1L-6-2L-5-4Z" />
+                  <circle cx="-8" cy="-5.3" r="2" fill="#deac82" />
+                  <path fill="#102e40" d="M-10-6Q-10-8-7-8Q-5-8-6-4L-8-5Z" />
+                  <g transform="translate(-5 -3)">
+                    <g class="forehand">
+                      <path stroke="#e6b588" stroke-width="1.65" d="M0 0L-3.5 2L-7.5 3" />
+                      <path stroke="#e2daba" d="M-7 3L-12 4" />
+                      <ellipse
+                        cx="-14"
+                        cy="4.5"
+                        rx="2.5"
+                        ry="1.7"
+                        transform="rotate(-12 -14 4.5)"
+                        stroke="#e2daba"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g class="shuttle" transform="translate(1249 380) rotate(23)">
+              <path fill="#fff9df" stroke="#7b806d" stroke-width=".48" d="M0-.65L-3.3-1.6V1.6L0 .65Z" />
+              <circle r=".95" fill="#ffcc7f" />
+            </g>
+          </g>
           <rect class="lake-area" x="830" y="90" width="610" height="430" fill="transparent" />
         </svg>
       </div>

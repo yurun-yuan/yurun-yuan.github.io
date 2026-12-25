@@ -12,9 +12,17 @@
   const kayak = scene.querySelector(".kayak");
   const paddle = kayak.querySelector(".paddle");
   const arms = kayak.querySelector(".arms");
-  const rackets = scene.querySelectorAll(".racket");
+  const jumper = scene.querySelector(".jumper");
+  const leading = jumper.querySelector(".leading-leg");
+  const trailing = jumper.querySelector(".trailing-leg");
+  const smash = jumper.querySelector(".smash");
+  const elbow = jumper.querySelector(".elbow");
+  const balance = jumper.querySelector(".balance");
+  const receiver = scene.querySelector(".receiver");
+  const forehand = receiver.querySelector(".forehand");
   const shuttle = scene.querySelector(".shuttle");
-  const lights = scene.querySelector(".headlights");
+  const glass = scene.querySelector(".windshield");
+  const pines = scene.querySelector(".boughs");
   const { sin, cos } = Math;
   let distance = 0;
   let horizontal = 0;
@@ -34,19 +42,56 @@
   }
 
   function rally(t) {
-    // Each half-cycle is a flight between the two racket heads.
-    const phase = (t / 1.25 + 0.5) % 2;
-    const u = 1 - Math.abs(phase - 1);
-    const x = 1271 + 35 * u;
-    const y = 374 - 64 * u * (1 - u);
-    const angle = (Math.atan2(64 * (2 * u - 1), 35) * 180) / Math.PI;
-    shuttle.setAttribute("transform", `translate(${x} ${y}) rotate(${angle + (phase >= 1 ? 180 : 0)})`);
-    rackets.forEach((racket, i) => {
-      const swing = ((phase - i + 3) % 2) - 1;
-      const rotation = 42 * sin(swing * 6) * Math.exp(-12 * swing * swing);
-      racket.setAttribute("transform", `rotate(${rotation} 1 -14)`);
-    });
+    // A short, steep smash followed by a longer, high defensive lift.
+    const phase = (t / 4 + 0.044) % 1;
+    const hit = 0.35;
+    const lifting = phase >= hit;
+    const u = lifting ? (1 - phase) / (1 - hit) : 1 - (1 - phase / hit) ** 1.75;
+    const arc = lifting ? 108 : 10;
+    const x = 1235.5 + 57.5 * u;
+    const y = 374.1 + 31.4 * u - arc * u * (1 - u);
+    const angle = (Math.atan2(31.4 - arc * (1 - 2 * u), 57.5) * 180) / Math.PI;
+    shuttle.setAttribute("transform", `translate(${x} ${y}) rotate(${angle + (lifting ? 180 : 0)})`);
+
+    // The back leg kicks out during the jump. On landing the elbow folds
+    // so the racket comes back in front of the body for the next shot.
+    const swing = phase < 0.55 ? phase : phase - 1;
+    const jump = Math.max(0, 1 - (swing / 0.24) ** 2);
+    jumper.setAttribute("transform", `translate(0 ${-9.25 - 6.75 * jump})`);
+    rotate(trailing, -9 + 39 * jump);
+    rotate(leading, -9 - 23 * jump);
+
+    const forward = smoothStep(-0.037, 0.163, swing);
+    const reset = smoothStep(0.13, 0.29, swing);
+    const windup = smoothStep(-0.32, -0.12, swing);
+    const backswing = windup * (1 - smoothStep(-0.12, -0.01, swing));
+    rotate(smash, -9 + 143 * forward - 6 * reset + 137 * (1 - windup) - 47 * backswing);
+    elbow.setAttribute("transform", `rotate(${-91 * (1 - windup + reset) + 49 * backswing} 0 -4)`);
+    balance.setAttribute("transform", `rotate(${-56 * backswing + 35 * (forward - reset)} 1 -6)`);
+
+    const reach = 1 - smoothStep(0, 0.34, Math.abs(phase - hit));
+    rotate(receiver, 10 * (1 - reach));
+    rotate(forehand, 12 * (1 - reach) + 260 * (phase - hit) * reach);
   }
+
+  function smoothStep(start, end, value) {
+    const x = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return x * x * (3 - 2 * x);
+  }
+
+  function rotate(part, degrees) {
+    part.setAttribute("transform", `rotate(${degrees})`);
+  }
+
+  function lakeside(t, drift) {
+    rally(t);
+    const light = sin(t);
+    glass.setAttribute("transform", `translate(${27 * light} 0)`);
+    glass.setAttribute("opacity", 0.12 + 0.72 * light ** 2);
+    pines.setAttribute("transform", `translate(${3 * sin(drift)} 0)`);
+  }
+
+  rally(0);
 
   lake.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || reduced.matches || !document.hasFocus() || document.hidden) return;
@@ -58,8 +103,7 @@
     const drift = horizontal / 200;
 
     paddleStroke(t, drift);
-    rally(t);
-    lights.setAttribute("opacity", (0.5 - 0.5 * cos(2.3 * t)) ** 2);
+    lakeside(t, drift);
 
     flock.setAttribute("transform", `translate(${19 * sin(drift)} ${-6 * sin(t * 0.7)})`);
     birds.forEach((bird, i) => {

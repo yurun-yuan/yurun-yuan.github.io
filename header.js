@@ -42,7 +42,18 @@
       px("--compact-name") / parseFloat(getComputedStyle(name).fontSize),
       Math.max(0, room - compactPhoto - compactGap) / nameWidth,
     );
+    const fullWidth = rect.height + px("column-gap") + nameWidth;
+    // The transform origin leaves 20% of the growth on the portrait side.
+    const maxGrowth = Math.max(
+      0,
+      Math.min(
+        0.18,
+        (rect.left - 8) / (fullWidth * 0.2),
+        (document.documentElement.clientWidth - rect.left - fullWidth - 10) / (fullWidth * 0.8),
+      ),
+    );
     layout = {
+      maxGrowth,
       top,
       travel: top - barEnd / 2,
       barEnd,
@@ -60,10 +71,83 @@
     draw();
   }
 
+  let wheelPull = 0,
+    releaseTimer,
+    touchStart;
+  function stretch(amount, native = false) {
+    const growth = layout.maxGrowth * (1 - Math.exp(-amount / 85));
+    home.classList.toggle("native-pull", native);
+    home.classList.toggle("pulling", !native);
+    home.style.setProperty("--stretch", 1 + growth);
+  }
+
+  function release() {
+    clearTimeout(releaseTimer);
+    wheelPull = 0;
+    home.classList.remove("native-pull", "pulling");
+    home.style.removeProperty("--stretch");
+  }
+
+  // Some browsers report zero throughout the bounce. Observe the gesture
+  // passively there, leaving scrolling, zoom and pull-to-refresh to the browser.
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      if (
+        scrollY !== 0 ||
+        reduced.matches ||
+        event.ctrlKey ||
+        event.deltaY >= 0 ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      )
+        return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+      wheelPull = Math.min(420, wheelPull - event.deltaY * unit * 0.55);
+      stretch(wheelPull);
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(release, 110);
+    },
+    { passive: true },
+  );
+
+  function endTouch() {
+    touchStart = undefined;
+    if (scrollY >= 0) release();
+  }
+  window.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length === 1 && scrollY === 0) touchStart = event.touches[0].clientY;
+      else endTouch();
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    "touchmove",
+    (event) => {
+      if (reduced.matches || scrollY !== 0 || event.touches.length !== 1) return;
+      const y = event.touches[0].clientY;
+      touchStart = Math.min(touchStart ?? y, y);
+      if (y > touchStart) stretch((y - touchStart) * 0.7);
+      else if (home.classList.contains("pulling")) release();
+    },
+    { passive: true },
+  );
+  window.addEventListener("touchend", endTouch);
+  window.addEventListener("touchcancel", endTouch);
+  window.addEventListener("blur", endTouch);
+
   function draw() {
     frame = 0;
     highlightSection();
     const m = layout;
+    if (scrollY < 0 && !reduced.matches) {
+      clearTimeout(releaseTimer);
+      stretch(-scrollY, true);
+    } else if (home.classList.contains("native-pull") || scrollY > 0 || reduced.matches) {
+      if (home.style.getPropertyValue("--stretch")) release();
+      touchStart = undefined;
+    }
     const distance = m.travel * 1.12;
     const y = Math.max(0, Math.min(scrollY, distance));
     if (y === lastScroll) return;
@@ -85,7 +169,8 @@
     header.style.setProperty("--bar-height", mix(m.barStart, m.barEnd, scale) + "px");
     header.style.setProperty("--surface", surface);
     header.style.setProperty("--rule", rule * 0.15);
-    home.style.transform = `translateY(${center - size / 2}px)`;
+    home.classList.toggle("at-top", y === 0);
+    home.style.transform = `translateY(${y === 0 ? 0 : center - size / 2}px)`;
     home.style.height = size + "px";
     home.style.width = offset + m.nameWidth * textScale + "px";
     photo.style.transform = `translateY(-50%) scale(${size / m.photoSize})`;

@@ -275,14 +275,19 @@ p {
   font-display: swap;
 }
 :root {
+  --sky: #faf8f1;
   --paper: #fffefb;
   --ink: #142f40;
   --sub: #354a54;
   --line: #d7ddda;
   --accent: #14657a;
 }
+/* Match the browser's overscroll canvas and blend the sky at both crop edges. */
+html {
+  background-color: var(--sky);
+}
 header {
-  background: #faf8f1;
+  background: var(--sky);
   position: relative;
   --scene-width: 100%;
   --scene-fade: linear-gradient(90deg, #faf8f1 44%, transparent 64%);
@@ -292,6 +297,8 @@ header {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, black var(--nav-height));
+  mask-image: linear-gradient(transparent, black var(--nav-height));
 }
 .madison > svg {
   position: absolute;
@@ -299,7 +306,9 @@ header {
   right: 0;
   width: var(--scene-width);
   height: auto;
-  background: url(assets/madison-lake.webp) center / 100% 100% no-repeat;
+  background:
+    linear-gradient(var(--sky), transparent 15%),
+    url(assets/madison-lake.webp) center / 100% 100% no-repeat;
 }
 .madison::after {
   content: "";
@@ -378,6 +387,9 @@ h3 {
   max-width: 565px;
 }
 @media (min-width: 1550px) {
+  body {
+    background: linear-gradient(var(--sky) var(--nav-height), var(--paper) 320px);
+  }
   header {
     max-width: 1550px;
     margin: auto;
@@ -558,6 +570,7 @@ header {
 }
 
 .tracking .identity {
+  position: relative;
   height: var(--photo);
 }
 .tracking .home-link {
@@ -565,6 +578,23 @@ header {
   z-index: 11;
   top: 0;
   border-radius: 5px;
+}
+/* At rest, let the browser carry the identity along with the rubber band. */
+.tracking .home-link.at-top {
+  position: absolute;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tracking .home-link {
+    transform-origin: 20% center;
+    scale: var(--stretch, 1);
+    transition: scale 430ms cubic-bezier(0.2, 0.88, 0.3, 1.07);
+  }
+  .tracking .home-link.pulling {
+    transition: scale 85ms ease-out;
+  }
+  .tracking .home-link.native-pull {
+    transition: none;
+  }
 }
 .tracking .home-link > * {
   position: absolute;

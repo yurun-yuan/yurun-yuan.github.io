@@ -83,7 +83,8 @@
     document.querySelector("main"),
   ];
   const limit = 118;
-  const response = 21; // time constant in ms, about 100 ms for 95% recovery
+  const pullResponse = 21;
+  const returnResponse = 33;
   let pull = 0,
     target = 0,
     velocity = 0,
@@ -110,11 +111,13 @@
   // Follow a moving target instead of kicking the page with each wheel tick.
   // This is the closed-form critically damped response, including its velocity.
   function advance(ms) {
+    // Keep velocity in pixels per millisecond across the change in response.
+    const response = target > 0 ? pullResponse : returnResponse;
     const t = ms / response;
     const decay = Math.exp(-t);
     const error = pull - target;
-    const change = (velocity + error) * t;
-    velocity = (velocity - change) * decay;
+    const change = (velocity * response + error) * t;
+    velocity = (velocity - change / response) * decay;
     return target + (error + change) * decay;
   }
 
@@ -130,7 +133,7 @@
     }
     const next = advance(Math.max(0, now - previousTime));
     previousTime = now;
-    if (!target && next < 0.15 && Math.abs(velocity) < 0.15) return resetPull();
+    if (!target && next < 0.15 && Math.abs(velocity) * returnResponse < 0.15) return resetPull();
     renderPull(next);
     springFrame = requestAnimationFrame(settle);
   }

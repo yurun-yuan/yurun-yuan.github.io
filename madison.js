@@ -12,14 +12,9 @@
   const kayak = scene.querySelector(".kayak");
   const paddle = kayak.querySelector(".paddle");
   const arms = kayak.querySelector(".arms");
-  const jumper = scene.querySelector(".jumper");
-  const leading = jumper.querySelector(".leading-leg");
-  const trailing = jumper.querySelector(".trailing-leg");
-  const smash = jumper.querySelector(".smash");
-  const elbow = jumper.querySelector(".elbow");
-  const balance = jumper.querySelector(".balance");
-  const receiver = scene.querySelector(".receiver");
-  const forehand = receiver.querySelector(".forehand");
+  const racket = scene.querySelector(".racket");
+  const rim = racket.querySelector(".rim");
+  const strings = racket.querySelector(".strings");
   const shuttle = scene.querySelector(".shuttle");
   const glass = scene.querySelector(".windshield");
   const pines = scene.querySelector(".boughs");
@@ -41,57 +36,18 @@
     );
   }
 
-  function rally(t) {
-    // A short, steep smash followed by a longer, high defensive lift.
-    const phase = (t / 4 + 0.044) % 1;
-    const hit = 0.35;
-    const lifting = phase >= hit;
-    const u = lifting ? (1 - phase) / (1 - hit) : 1 - (1 - phase / hit) ** 1.75;
-    const arc = lifting ? 108 : 10;
-    const x = 1235.5 + 57.5 * u;
-    const y = 374.1 + 31.4 * u - arc * u * (1 - u);
-    const angle = (Math.atan2(31.4 - arc * (1 - 2 * u), 57.5) * 180) / Math.PI;
-    shuttle.setAttribute("transform", `translate(${x} ${y}) rotate(${angle + (lifting ? 180 : 0)})`);
-
-    // The back leg kicks out during the jump. On landing the elbow folds
-    // so the racket comes back in front of the body for the next shot.
-    const swing = phase < 0.55 ? phase : phase - 1;
-    const jump = Math.max(0, 1 - (swing / 0.24) ** 2);
-    jumper.setAttribute("transform", `translate(0 ${-9.25 - 6.75 * jump})`);
-    rotate(trailing, -9 + 39 * jump);
-    rotate(leading, -9 - 23 * jump);
-
-    const forward = smoothStep(-0.037, 0.163, swing);
-    const reset = smoothStep(0.13, 0.29, swing);
-    const windup = smoothStep(-0.32, -0.12, swing);
-    const backswing = windup * (1 - smoothStep(-0.12, -0.01, swing));
-    rotate(smash, -9 + 143 * forward - 6 * reset + 137 * (1 - windup) - 47 * backswing);
-    elbow.setAttribute("transform", `rotate(${-91 * (1 - windup + reset) + 49 * backswing} 0 -4)`);
-    balance.setAttribute("transform", `rotate(${-56 * backswing + 35 * (forward - reset)} 1 -6)`);
-
-    const reach = 1 - smoothStep(0, 0.34, Math.abs(phase - hit));
-    rotate(receiver, 10 * (1 - reach));
-    rotate(forehand, 12 * (1 - reach) + 260 * (phase - hit) * reach);
-  }
-
-  function smoothStep(start, end, value) {
-    const x = Math.max(0, Math.min(1, (value - start) / (end - start)));
-    return x * x * (3 - 2 * x);
-  }
-
-  function rotate(part, degrees) {
-    part.setAttribute("transform", `rotate(${degrees})`);
-  }
-
   function lakeside(t, drift) {
-    rally(t);
+    // Keep the grip and cork in contact with the deck and chair.
     const light = sin(t);
+    racket.setAttribute("transform", `rotate(${1.6 * sin(t * 1.6)})`);
+    rim.setAttribute("opacity", 0.42 + 0.42 * light);
+    strings.setAttribute("opacity", 0.58 + 0.27 * light);
+    shuttle.setAttribute("transform", `rotate(${7 * (cos(3 * t) - 1)} 0 2)`);
+
     glass.setAttribute("transform", `translate(${27 * light} 0)`);
     glass.setAttribute("opacity", 0.12 + 0.72 * light ** 2);
     pines.setAttribute("transform", `translate(${3 * sin(drift)} 0)`);
   }
-
-  rally(0);
 
   lake.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || reduced.matches || !document.hasFocus() || document.hidden) return;

@@ -92,6 +92,7 @@ footer,
   justify-content: space-between;
 }
 :root {
+  color-scheme: only light;
   --nav-height: 84px;
   --compact-height: 68px;
   --compact-photo: 40px;

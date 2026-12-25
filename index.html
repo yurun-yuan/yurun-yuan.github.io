@@ -20,12 +20,28 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=2"></script>
-    <script defer src="papers.js"></script>
+    <script defer src="papers.js?v=2"></script>
     <script defer src="madison.js"></script>
+    <noscript
+      ><style>
+        .idea-toggle {
+          display: none;
+        }
+        .idea .idea-body {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          visibility: visible;
+        }
+        .idea .idea-body p {
+          transform: none;
+          padding: 0;
+        }
+      </style></noscript
+    >
   </head>
   <body id="top">
     <a href="#publications" class="skip">Skip to publications</a>
@@ -292,13 +308,20 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
-            <details>
-              <summary>Key idea</summary>
-              <p>
-                We show when off-policy updates leave the optimal policy unchanged in expectation. One way to
-                achieve this combines KL regularization with a baseline computed from a group of responses.
-              </p>
-            </details>
+            <div class="idea">
+              <button class="idea-toggle" type="button" aria-controls="idea-policy" aria-expanded="false">
+                Key idea
+              </button>
+              <div class="idea-body" id="idea-policy">
+                <div>
+                  <p>
+                    We show when off-policy updates
+                    <em>leave the optimal policy unchanged in expectation</em>. One way to achieve this
+                    combines KL regularization with a baseline computed from a group of responses.
+                  </p>
+                </div>
+              </div>
+            </div>
           </article>
           <article>
             <svg
@@ -382,14 +405,20 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
-            <details>
-              <summary>Key idea</summary>
-              <p>
-                On logic puzzles, models learned to solve harder problems when we gave them a compact
-                description of the current state at each step. We also show how this can reduce the number of
-                training samples needed.
-              </p>
-            </details>
+            <div class="idea">
+              <button class="idea-toggle" type="button" aria-controls="idea-state" aria-expanded="false">
+                Key idea
+              </button>
+              <div class="idea-body" id="idea-state">
+                <div>
+                  <p>
+                    On logic puzzles, models learned to solve harder problems when we gave them
+                    <em>a compact description of the current state</em> at each step. We also show how this
+                    can reduce the number of training samples needed.
+                  </p>
+                </div>
+              </div>
+            </div>
           </article>
           <article>
             <svg
@@ -510,13 +539,20 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
-            <details>
-              <summary>Key idea</summary>
-              <p>
-                We use the language model’s own logits to estimate the value of each action. This lets us
-                train on complete reasoning traces with one rollout per prompt and no separate critic.
-              </p>
-            </details>
+            <div class="idea">
+              <button class="idea-toggle" type="button" aria-controls="idea-trajectory" aria-expanded="false">
+                Key idea
+              </button>
+              <div class="idea-body" id="idea-trajectory">
+                <div>
+                  <p>
+                    We use <em>the language model’s own logits</em> to estimate the value of each action. This
+                    lets us train on complete reasoning traces with one rollout per prompt and no separate
+                    critic.
+                  </p>
+                </div>
+              </div>
+            </div>
           </article>
           <article>
             <svg
@@ -602,13 +638,19 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg
               ></a>
             </div>
-            <details>
-              <summary>Key idea</summary>
-              <p>
-                We train two models together. One proposes and revises solutions, while the other critiques
-                them. Both learn from feedback they generate during practice.
-              </p>
-            </details>
+            <div class="idea">
+              <button class="idea-toggle" type="button" aria-controls="idea-reflection" aria-expanded="false">
+                Key idea
+              </button>
+              <div class="idea-body" id="idea-reflection">
+                <div>
+                  <p>
+                    We train two models together. One proposes and revises solutions, while the other
+                    critiques them. Both learn from <em>feedback they generate during practice</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>

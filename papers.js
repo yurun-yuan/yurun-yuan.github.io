@@ -6,6 +6,15 @@
     plate.classList.add("playing");
     setTimeout(() => plate.classList.remove("playing"), 1250);
   }
+  document.querySelectorAll(".idea-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const opening = button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", String(opening));
+      if (opening) play(button.closest("article").querySelector(".plate"));
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -24,9 +33,6 @@
     });
     article.addEventListener("focusin", (event) => {
       if (!article.contains(event.relatedTarget)) play(plate);
-    });
-    article.querySelector("details").addEventListener("toggle", (event) => {
-      if (event.target.open) play(plate);
     });
   });
 })();

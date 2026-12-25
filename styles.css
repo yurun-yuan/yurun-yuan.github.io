@@ -631,6 +631,12 @@ article {
   gap: 7px clamp(20px, 2.4vw, 34px);
   padding: 26px 0;
 }
+/* Keep any spare height from the illustration below the disclosure. */
+@media (min-width: 611px) {
+  article {
+    grid-template-rows: max-content max-content 1fr;
+  }
+}
 .plate {
   grid-area: art;
   width: 100%;
@@ -667,47 +673,141 @@ article {
   grid-area: resources;
   flex-wrap: wrap;
 }
-details {
+.idea {
   grid-area: idea;
+  --ease: cubic-bezier(0.22, 0.72, 0.27, 1);
+  --tint: #edf4f1;
 }
-summary {
+.states ~ .idea {
+  --tint: #eef4f7;
+}
+.values ~ .idea {
+  --tint: #faf4e8;
+}
+.reflection ~ .idea {
+  --tint: #fbf0ea;
+}
+.idea-toggle {
+  position: relative;
   display: flex;
-  gap: 7px;
-  width: fit-content;
   align-items: center;
+  gap: 7px;
+  padding: 0 10px 0 0;
+  margin: -3px 0 -6px;
+  min-height: 34px;
   cursor: pointer;
-  list-style: none;
-  font-weight: 580;
-  font-size: 14px;
+  font:
+    525 13.5px/1.4 DM,
+    Arial,
+    sans-serif;
+  color: #4b676e;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+.idea-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.idea-toggle[aria-expanded="true"],
+.idea-toggle:hover {
   color: var(--accent);
 }
-summary::-webkit-details-marker {
-  display: none;
-}
-summary::after {
+.idea-toggle::before,
+.idea-toggle::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
+  width: 11px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
 }
-details[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
+.idea-toggle::after {
+  position: absolute;
+  left: 0;
+  transform: rotate(90deg);
 }
-summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.idea-toggle[aria-expanded="true"]::after {
+  transform: rotate(0);
 }
-summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+.idea-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
 }
-details p {
-  max-width: 690px;
-  padding-left: 14px;
-  border-left: 2px solid #dda068;
-  margin-top: 10px;
+.idea-toggle[aria-expanded="true"] + .idea-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+.idea-body > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.idea-body p {
+  padding: 17px 20px 14px;
+  margin: 12px 0 0;
+  background: var(--tint);
+  border-radius: 10px;
+  font:
+    440 19px/1.42 News,
+    Georgia,
+    serif;
+  color: var(--ink);
+  text-wrap: balance;
+  transform: translateY(-6px);
+}
+.idea-toggle[aria-expanded="true"] + .idea-body p {
+  transform: none;
+}
+.idea-body em {
+  color: inherit;
+  font-style: normal;
+  font-weight: 600;
+  background: linear-gradient(178deg, transparent 14%, #ffcc7caa 25% 77%, transparent 88%) left bottom / 0%
+    0.67em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.idea-toggle[aria-expanded="true"] + .idea-body em {
+  background-size: 100% 0.67em;
+}
+@media (max-width: 610px) {
+  .idea-body p {
+    font-size: 18px;
+    padding: 15px 16px 12px;
+    text-wrap: pretty;
+  }
+  .idea-toggle {
+    min-height: 42px;
+    margin: -6px 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .idea-toggle::after {
+    transition: transform 330ms var(--ease);
+  }
+  .idea-body {
+    transition:
+      grid-template-rows 330ms var(--ease),
+      opacity 175ms ease,
+      visibility 0s 330ms;
+  }
+  .idea-toggle[aria-expanded="true"] + .idea-body {
+    transition:
+      grid-template-rows 430ms var(--ease),
+      opacity 245ms ease 45ms,
+      visibility 0s;
+  }
+  .idea-body p {
+    transition: transform 380ms var(--ease);
+  }
+  .idea-body em {
+    transition: background-size 150ms ease;
+  }
+  .idea-toggle[aria-expanded="true"] + .idea-body em {
+    transition: background-size 480ms var(--ease) 215ms;
+  }
 }
 .institution {
   display: grid;
@@ -795,8 +895,7 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  nav a::after,
-  summary::after {
+  nav a::after {
     transition: transform 220ms ease;
   }
   .resources svg,
@@ -805,9 +904,6 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
   }
   :is(.resources a, .cv):is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
-  }
-  details[open] p {
-    animation: unfold 220ms ease-out;
   }
   .playing .traveler {
     offset-path: path("M28 107C122 107 117 46 165 46");
@@ -831,12 +927,6 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
 }
 .trace {
   opacity: 0;
-}
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 @keyframes along {
   from {

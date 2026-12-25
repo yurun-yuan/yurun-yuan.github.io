@@ -344,6 +344,15 @@ header {
 .lake-area {
   pointer-events: all;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .headlights {
+    transition: opacity 160ms ease-out;
+  }
+  .madison.lit .headlights {
+    opacity: 1;
+    transition-duration: 75ms;
+  }
+}
 .intro {
   position: relative;
 }

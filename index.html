@@ -22,12 +22,12 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=6"></script>
     <script defer src="papers.js?v=3"></script>
-    <script defer src="madison.js?v=4"></script>
+    <script defer src="madison.js?v=5"></script>
     <noscript
       ><style>
         .idea-toggle {
@@ -140,6 +140,9 @@
               <stop offset=".46" stop-color="#749288" stop-opacity=".62" />
               <stop offset="1" stop-color="#355d68" stop-opacity="0" />
             </linearGradient>
+            <filter id="beam-softness" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="2.6" />
+            </filter>
             <g id="fir" fill="currentColor">
               <path d="M-1 0L0-60L1.5 0Z" />
               <path
@@ -165,6 +168,21 @@
                 opacity=".12"
                 d="M38-31L46-45H55L47-31ZM51-31L59-45H62L54-31Z"
               />
+            </g>
+            <g class="headlights" opacity="0">
+              <path
+                fill="#ffe7ad"
+                opacity=".16"
+                filter="url(#beam-softness)"
+                d="M2-19L-76 2V14L2-16ZM42-20L-41 7V16L42-16Z"
+              />
+              <g fill="url(#sunlight)">
+                <ellipse cx="-42" cy="9" rx="51" ry="6" transform="rotate(-8 -42 9)" opacity=".48" />
+                <circle cx="1.6" cy="-18.5" r="11" />
+                <circle cx="42" cy="-18" r="14" />
+              </g>
+              <path stroke="#fff9d9" stroke-width="1.5" d="M4-26Q18-24 33-25L44-25.5" />
+              <path fill="#fffef0" d="M.6-20H2.4V-17H.6ZM38-19.6L44.5-20L44-17H40Z" />
             </g>
           </g>
           <path

@@ -1,4 +1,4 @@
-// The pointer supplies the motion. No clock, transitions or follow-through.
+// The pointer supplies the motion. Only the headlights fade after it stops.
 (() => {
   const scene = document.querySelector(".madison");
   const lake = scene.querySelector(".lake-area");
@@ -21,6 +21,16 @@
   const { sin, cos } = Math;
   let distance = 0;
   let horizontal = 0;
+  let lightTimer;
+
+  function lightsOff() {
+    clearTimeout(lightTimer);
+    scene.classList.remove("lit");
+  }
+
+  lake.addEventListener("pointerleave", lightsOff);
+  window.addEventListener("blur", lightsOff);
+  reduced.addEventListener("change", lightsOff);
 
   function paddleStroke(t, drift) {
     const stroke = cos(t * 2.4);
@@ -53,6 +63,9 @@
     if (event.pointerType !== "mouse" || reduced.matches || !document.hasFocus() || document.hidden) return;
     const step = Math.hypot(event.movementX, event.movementY);
     if (!step) return;
+    scene.classList.add("lit");
+    clearTimeout(lightTimer);
+    lightTimer = setTimeout(lightsOff, 90);
     distance += Math.min(step, 30);
     horizontal += Math.max(-30, Math.min(30, event.movementX));
     const t = distance / 100;

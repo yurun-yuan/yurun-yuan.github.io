@@ -6,12 +6,46 @@
     plate.classList.add("playing");
     setTimeout(() => plate.classList.remove("playing"), 1250);
   }
-  document.querySelectorAll(".idea-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const opening = button.getAttribute("aria-expanded") === "false";
-      button.setAttribute("aria-expanded", String(opening));
-      if (opening) play(button.closest("article").querySelector(".plate"));
-    });
+
+  // Use the unscaled heading height so its line breaks stay fixed during the move.
+  const measure = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      const property = target.matches("p") ? "--authors-height" : "--title-height";
+      target.closest("article").style.setProperty(property, contentRect.height + "px");
+    }
+  });
+  document.querySelectorAll(".paper-info h3 a, .paper-info p").forEach((element) => measure.observe(element));
+
+  let active;
+  function select(button) {
+    if (active) {
+      active.setAttribute("aria-expanded", "false");
+      active.closest("article").classList.remove("show-idea");
+    }
+    active = button;
+    if (!button) return;
+    const article = button.closest("article");
+    article.classList.add("show-idea");
+    button.setAttribute("aria-expanded", "true");
+    play(article.querySelector(".plate"));
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".idea-toggle");
+    if (button) {
+      select(button === active ? null : button);
+    } else if (
+      active &&
+      (!active.closest("article").contains(event.target) || event.target.closest("a, button"))
+    ) {
+      select(null);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (active && event.key === "Escape") select(null);
+  });
+  document.addEventListener("focusin", (event) => {
+    if (active && !active.closest("article").contains(event.target)) select(null);
   });
 
   if (!("IntersectionObserver" in window)) return;

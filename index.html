@@ -20,25 +20,23 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=2"></script>
-    <script defer src="papers.js?v=2"></script>
+    <script defer src="papers.js?v=3"></script>
     <script defer src="madison.js"></script>
     <noscript
       ><style>
         .idea-toggle {
           display: none;
         }
-        .idea .idea-body {
-          grid-template-rows: 1fr;
-          opacity: 1;
+        article .idea-body {
+          grid-area: auto / 1 / auto / -1;
           visibility: visible;
-        }
-        .idea .idea-body p {
+          opacity: 1;
           transform: none;
-          padding: 0;
+          margin-top: 12px;
         }
       </style></noscript
     >
@@ -281,46 +279,45 @@
               </h3>
               <p>Haoqun Cao, <strong>Yurun Yuan</strong>, Tengyang Xie</p>
             </div>
-            <div class="resources">
-              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.25725"
-                >arXiv
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2610.25725"
-                >PDF
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </div>
-            <div class="idea">
+            <div class="paper-actions">
+              <div class="resources">
+                <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.25725"
+                  >arXiv
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2610.25725"
+                  >PDF
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+
               <button class="idea-toggle" type="button" aria-controls="idea-policy" aria-expanded="false">
                 Key idea
               </button>
-              <div class="idea-body" id="idea-policy">
-                <div>
-                  <p>
-                    We show when off-policy updates
-                    <em>leave the optimal policy unchanged in expectation</em>. One way to achieve this
-                    combines KL regularization with a baseline computed from a group of responses.
-                  </p>
-                </div>
-              </div>
+            </div>
+            <div class="idea-body" id="idea-policy">
+              <p>
+                We show when off-policy updates
+                <em>leave the optimal policy unchanged in expectation</em>. One way to achieve this combines
+                KL regularization with a baseline computed from a group of responses.
+              </p>
             </div>
           </article>
           <article>
@@ -378,46 +375,45 @@
               </h3>
               <p><strong>Yurun Yuan</strong>, Tengyang Xie</p>
             </div>
-            <div class="resources">
-              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.19987"
-                >arXiv
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2603.19987"
-                >PDF
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </div>
-            <div class="idea">
+            <div class="paper-actions">
+              <div class="resources">
+                <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.19987"
+                  >arXiv
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2603.19987"
+                  >PDF
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+
               <button class="idea-toggle" type="button" aria-controls="idea-state" aria-expanded="false">
                 Key idea
               </button>
-              <div class="idea-body" id="idea-state">
-                <div>
-                  <p>
-                    On logic puzzles, models learned to solve harder problems when we gave them
-                    <em>a compact description of the current state</em> at each step. We also show how this
-                    can reduce the number of training samples needed.
-                  </p>
-                </div>
-              </div>
+            </div>
+            <div class="idea-body" id="idea-state">
+              <p>
+                On logic puzzles, models learned to solve harder problems when we gave them
+                <em>a compact description of the current state</em> at each step. We also show how this can
+                reduce the number of training samples needed.
+              </p>
             </div>
           </article>
           <article>
@@ -496,62 +492,60 @@
               </h3>
               <p><strong>Yurun Yuan</strong>, Fan Chen, Zeyu Jia, Alexander Rakhlin, Tengyang Xie</p>
             </div>
-            <div class="resources">
-              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.15311"
-                >arXiv
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2505.15311"
-                >PDF
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a
-                target="_blank"
-                rel="noopener"
-                href="https://neurips.cc/media/PosterPDFs/NeurIPS%202025/119725.png?t=1763998678.8545682"
-                title="Poster presented at NeurIPS 2025 in San Diego"
-                >Poster
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </div>
-            <div class="idea">
+            <div class="paper-actions">
+              <div class="resources">
+                <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.15311"
+                  >arXiv
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2505.15311"
+                  >PDF
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                ><a
+                  target="_blank"
+                  rel="noopener"
+                  href="https://neurips.cc/media/PosterPDFs/NeurIPS%202025/119725.png?t=1763998678.8545682"
+                  title="Poster presented at NeurIPS 2025 in San Diego"
+                  >Poster
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+
               <button class="idea-toggle" type="button" aria-controls="idea-trajectory" aria-expanded="false">
                 Key idea
               </button>
-              <div class="idea-body" id="idea-trajectory">
-                <div>
-                  <p>
-                    We use <em>the language model’s own logits</em> to estimate the value of each action. This
-                    lets us train on complete reasoning traces with one rollout per prompt and no separate
-                    critic.
-                  </p>
-                </div>
-              </div>
+            </div>
+            <div class="idea-body" id="idea-trajectory">
+              <p>
+                We use <em>the language model’s own logits</em> to estimate the value of each action. This
+                lets us train on complete reasoning traces with one rollout per prompt and no separate critic.
+              </p>
             </div>
           </article>
           <article>
@@ -611,45 +605,44 @@
               </h3>
               <p><strong>Yurun Yuan</strong>, Tengyang Xie</p>
             </div>
-            <div class="resources">
-              <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.08379"
-                >arXiv
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2506.08379"
-                >PDF
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </div>
-            <div class="idea">
+            <div class="paper-actions">
+              <div class="resources">
+                <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.08379"
+                  >arXiv
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
+                ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2506.08379"
+                  >PDF
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 19 19 5M6 5h13v13" /></svg
+                ></a>
+              </div>
+
               <button class="idea-toggle" type="button" aria-controls="idea-reflection" aria-expanded="false">
                 Key idea
               </button>
-              <div class="idea-body" id="idea-reflection">
-                <div>
-                  <p>
-                    We train two models together. One proposes and revises solutions, while the other
-                    critiques them. Both learn from <em>feedback they generate during practice</em>.
-                  </p>
-                </div>
-              </div>
+            </div>
+            <div class="idea-body" id="idea-reflection">
+              <p>
+                We train two models together. One proposes and revises solutions, while the other critiques
+                them. Both learn from <em>feedback they generate during practice</em>.
+              </p>
             </div>
           </article>
         </div>

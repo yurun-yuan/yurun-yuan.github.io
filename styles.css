@@ -620,22 +620,21 @@ header {
   }
 }
 
+/* The citation and idea share a grid cell. Both participate in sizing. */
 article {
+  --ease: cubic-bezier(0.22, 0.72, 0.27, 1);
+  --tint: #edf4f1;
+  --scale: 0.77;
+  --heading: 30px;
+  --title-height: 60px;
+  --authors-height: 44px;
   display: grid;
-  grid-template-columns: clamp(152px, 17vw, 198px) 1fr auto;
-  grid-template-areas:
-    "art venue resources"
-    "art info info"
-    "art idea idea";
-  align-content: start;
-  gap: 7px clamp(20px, 2.4vw, 34px);
+  grid-template-columns: clamp(152px, 17vw, 198px) minmax(0, 1fr);
+  grid-template-areas: "art copy" "art actions";
+  grid-template-rows: 1fr auto;
+  gap: 8px clamp(20px, 2.4vw, 34px);
   padding: 26px 0;
-}
-/* Keep any spare height from the illustration below the disclosure. */
-@media (min-width: 611px) {
-  article {
-    grid-template-rows: max-content max-content 1fr;
-  }
+  align-items: start;
 }
 .plate {
   grid-area: art;
@@ -645,21 +644,12 @@ article {
   overflow: hidden;
   margin-top: 2px;
 }
-.paper-info {
-  grid-area: info;
-  max-width: 775px;
-}
-.paper-info h3 {
-  text-wrap: balance;
-}
-.paper-info h3 span {
-  white-space: nowrap;
-}
-.paper-info p {
-  margin-top: 5px;
+.venue,
+.paper-info,
+.idea-body {
+  grid-area: copy;
 }
 .venue {
-  grid-area: venue;
   font:
     640 14px/1.65 DM,
     Arial,
@@ -669,32 +659,41 @@ article {
   font-weight: 450;
   white-space: nowrap;
 }
+.paper-info {
+  margin-top: var(--heading);
+}
+.paper-info h3 {
+  text-wrap: balance;
+  transform-origin: left top;
+}
+.paper-info h3 a {
+  display: block;
+}
+.paper-info h3 span {
+  white-space: nowrap;
+}
+.paper-info p {
+  margin-top: 5px;
+}
+.paper-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 .resources {
-  grid-area: resources;
   flex-wrap: wrap;
-}
-.idea {
-  grid-area: idea;
-  --ease: cubic-bezier(0.22, 0.72, 0.27, 1);
-  --tint: #edf4f1;
-}
-.states ~ .idea {
-  --tint: #eef4f7;
-}
-.values ~ .idea {
-  --tint: #faf4e8;
-}
-.reflection ~ .idea {
-  --tint: #fbf0ea;
 }
 .idea-toggle {
   position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   gap: 7px;
-  padding: 0 10px 0 0;
-  margin: -3px 0 -6px;
-  min-height: 34px;
+  padding: 0;
+  margin: -4px 0;
+  min-height: 36px;
   cursor: pointer;
   font:
     525 13.5px/1.4 DM,
@@ -729,36 +728,32 @@ article {
 .idea-toggle[aria-expanded="true"]::after {
   transform: rotate(0);
 }
+.states ~ .idea-body {
+  --tint: #eef4f7;
+}
+.values ~ .idea-body {
+  --tint: #faf4e8;
+}
+.reflection ~ .idea-body {
+  --tint: #fbf0ea;
+}
 .idea-body {
-  display: grid;
-  grid-template-rows: 0fr;
+  margin-top: calc(var(--title-height) * var(--scale) + 8px);
   visibility: hidden;
   opacity: 0;
-}
-.idea-toggle[aria-expanded="true"] + .idea-body {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  opacity: 1;
-}
-.idea-body > div {
-  overflow: hidden;
-  min-height: 0;
+  transform: translateY(8px);
 }
 .idea-body p {
-  padding: 17px 20px 14px;
-  margin: 12px 0 0;
+  padding: 12px 16px 10px;
+  margin: 0;
   background: var(--tint);
-  border-radius: 10px;
+  border-radius: 9px;
   font:
-    440 19px/1.42 News,
+    440 18px/1.37 News,
     Georgia,
     serif;
   color: var(--ink);
-  text-wrap: balance;
-  transform: translateY(-6px);
-}
-.idea-toggle[aria-expanded="true"] + .idea-body p {
-  transform: none;
+  text-wrap: pretty;
 }
 .idea-body em {
   color: inherit;
@@ -769,44 +764,169 @@ article {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.idea-toggle[aria-expanded="true"] + .idea-body em {
+.show-idea .venue,
+.show-idea .paper-info p {
+  visibility: hidden;
+  opacity: 0;
+}
+.show-idea h3 {
+  transform: translateY(calc(-1 * var(--heading))) scale(var(--scale));
+}
+.show-idea .idea-body {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.show-idea .idea-body em {
   background-size: 100% 0.67em;
 }
-@media (max-width: 610px) {
+@media (max-width: 1080px) {
   .idea-body p {
-    font-size: 18px;
-    padding: 15px 16px 12px;
-    text-wrap: pretty;
+    font-size: 17px;
+    line-height: 1.32;
+    padding: 10px 12px 8px;
+  }
+}
+@media (max-width: 760px) {
+  article {
+    grid-template-columns: 134px minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 22px 0;
+  }
+}
+@media (max-width: 610px) {
+  article {
+    --scale: 0.68;
+    --banner: max(17.5cqw, calc(var(--title-height) * var(--scale)), calc(var(--authors-height) + 26px));
+    --meta-top: calc((var(--banner) - var(--authors-height) - 26px) / 2);
+    grid-template-columns: 28% 68%;
+    grid-template-areas: "art meta" "copy copy" "actions actions";
+    grid-template-rows: var(--banner) auto auto;
+    gap: 0 4%;
+  }
+  .papers {
+    container-type: inline-size;
+  }
+  .plate {
+    align-self: center;
+    margin: 0;
+  }
+  .paper-info {
+    display: contents;
+  }
+  .venue {
+    grid-area: meta;
+    margin-top: var(--meta-top);
+  }
+  .paper-info p {
+    grid-area: meta;
+    margin-top: calc(var(--meta-top) + 26px);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .paper-info h3 {
+    grid-area: copy;
+    align-self: stretch;
+    margin-top: 10px;
+    display: grid;
+    align-items: center;
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  .paper-info h3 a {
+    pointer-events: auto;
+    transform-origin: left center;
+  }
+  .show-idea h3 {
+    transform: translateY(calc(-50% - var(--banner) / 2 - 10px));
+  }
+  .show-idea h3 a {
+    transform: translateX(32%) scale(var(--scale));
+  }
+  .idea-body {
+    margin-top: 10px;
+  }
+  .idea-body p {
+    font-size: 16.5px;
+    line-height: 1.32;
+    padding: 10px 12px 8px;
+  }
+  .paper-actions {
+    margin-top: 6px;
   }
   .idea-toggle {
     min-height: 42px;
-    margin: -6px 0 -10px;
+    margin: -6px 0;
+  }
+  .resources {
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 370px) {
+  .resources {
+    gap: 4px 8px;
+  }
+  .resources a {
+    gap: 2px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .idea-toggle::after {
     transition: transform 330ms var(--ease);
   }
+  .paper-info h3 {
+    transition: transform 440ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .venue,
+  .paper-info p {
+    transition:
+      opacity 220ms ease 220ms,
+      visibility 0s 220ms;
+  }
+  .show-idea .venue,
+  .show-idea .paper-info p {
+    transition:
+      opacity 140ms ease,
+      visibility 0s 140ms;
+  }
   .idea-body {
     transition:
-      grid-template-rows 330ms var(--ease),
-      opacity 175ms ease,
-      visibility 0s 330ms;
+      opacity 140ms ease,
+      transform 270ms ease,
+      visibility 0s 140ms;
   }
-  .idea-toggle[aria-expanded="true"] + .idea-body {
+  .show-idea .idea-body {
     transition:
-      grid-template-rows 430ms var(--ease),
-      opacity 245ms ease 45ms,
+      opacity 245ms ease 220ms,
+      transform 350ms var(--ease) 160ms,
       visibility 0s;
   }
-  .idea-body p {
-    transition: transform 380ms var(--ease);
-  }
   .idea-body em {
-    transition: background-size 150ms ease;
+    transition: background-size 140ms ease;
   }
-  .idea-toggle[aria-expanded="true"] + .idea-body em {
-    transition: background-size 480ms var(--ease) 215ms;
+  .show-idea .idea-body em {
+    transition: background-size 440ms var(--ease) 330ms;
+  }
+}
+/* On phones, clear the illustration horizontally before rising beside it. */
+@media (max-width: 610px) and (prefers-reduced-motion: no-preference) {
+  .paper-info h3 {
+    transition: transform 320ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  .paper-info h3 a {
+    transition: transform 290ms cubic-bezier(0.52, 0, 0.22, 1) 195ms;
+  }
+  .show-idea h3 {
+    transition-delay: 180ms;
+  }
+  .show-idea h3 a {
+    transition-delay: 0ms;
+  }
+  .show-idea .idea-body {
+    transition-delay: 325ms, 275ms, 0s;
+  }
+  .show-idea .idea-body em {
+    transition-delay: 405ms;
   }
 }
 .institution {
@@ -851,47 +971,6 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
   .institution span {
     grid-column: 2;
     padding: 0;
-  }
-  article {
-    grid-template-columns: 134px 1fr auto;
-    gap: 8px 16px;
-    padding: 22px 0;
-  }
-}
-@media (max-width: 370px) {
-  article:has(.location) {
-    column-gap: 12px;
-    grid-template-columns: 29vw 1fr;
-  }
-  article .resources {
-    gap: 4px 8px;
-  }
-  .resources a {
-    gap: 2px;
-  }
-}
-@media (max-width: 610px) {
-  article {
-    grid-template-columns: min(32vw, 140px) 1fr;
-    grid-template-areas:
-      "art venue"
-      "art resources"
-      "info info"
-      "idea idea";
-    gap: 8px 20px;
-  }
-  .plate {
-    margin-top: 0;
-  }
-  .venue {
-    align-self: end;
-  }
-  .resources {
-    align-self: start;
-    gap: 5px 11px;
-  }
-  .paper-info {
-    margin-top: 7px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -37,7 +37,7 @@
   }
 
   function lakeside(t, drift) {
-    // Keep the grip and cork in contact with the deck and chair.
+    // Keep the grip and cork in contact with the deck and table.
     const light = sin(t);
     racket.setAttribute("transform", `rotate(${1.6 * sin(t * 1.6)})`);
     rim.setAttribute("opacity", 0.42 + 0.42 * light);

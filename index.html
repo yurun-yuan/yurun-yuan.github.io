@@ -9,9 +9,9 @@
       content="Yurun Yuan, PhD student at the University of Wisconsin–Madison. Research on reinforcement learning for large language models, publications and teaching."
     />
     <link rel="canonical" href="https://yurun-yuan.github.io/" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="icon" sizes="32x32" href="assets/icon-32.png" type="image/png" />
-    <link rel="icon" sizes="any" href="assets/icon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3" />
+    <link rel="icon" sizes="32x32" href="assets/icon-32.png?v=3" type="image/png" />
+    <link rel="icon" sizes="any" href="assets/icon.svg?v=3" type="image/svg+xml" />
     <meta property="og:title" content="Yurun Yuan · Computer Science · UW–Madison" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yurun-yuan.github.io/" />
@@ -20,15 +20,71 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=2"></script>
     <script defer src="papers.js"></script>
+    <script defer src="madison.js"></script>
   </head>
   <body id="top">
     <a href="#publications" class="skip">Skip to publications</a>
     <header>
+      <div class="madison" aria-hidden="true">
+        <svg viewBox="0 0 1440 520" fill="none">
+          <defs>
+            <g id="sailboat">
+              <path stroke="#163f55" stroke-width=".8" d="M0 0V-43" />
+              <path fill="#fffdf1" d="M-1-43V-5L-21.5-4.3ZM1-37V-4.7L14-5Z" />
+              <path fill="#163f55" d="M-23-2H17L12.5 1.5-18 2Z" />
+            </g>
+            <path
+              id="wake"
+              stroke="#fffdf1"
+              stroke-width="1.6"
+              d="M-2 3H11M-5 6H9M-6 8H8M-11 13H5M-12 15H3M-17 21H2"
+            />
+            <path id="gull" fill="#29536a" d="M-13-5.6Q-4-5.6 0 0Q4-8 13-9Q5-6 0 2.8Q-5.7-3.2-13-5.6" />
+            <radialGradient id="sunlight">
+              <stop stop-color="#fffce1" />
+              <stop offset="1" stop-color="#ffcd76" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g class="flock">
+            <g transform="translate(1024 153)"><use href="#gull" /></g>
+            <g transform="translate(1063 121) scale(.69)"><use href="#gull" /></g>
+            <g transform="translate(1086 151) scale(.62)"><use href="#gull" /></g>
+            <g transform="translate(980 167) scale(.54)"><use href="#gull" /></g>
+            <g transform="translate(1048 168) scale(.46)"><use href="#gull" /></g>
+          </g>
+          <g transform="translate(1077 210)">
+            <g class="glint" opacity="0">
+              <circle r="18" fill="url(#sunlight)" />
+              <path fill="#fffdf1" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" />
+            </g>
+          </g>
+          <g transform="translate(925 410)">
+            <g class="boat">
+              <use href="#sailboat" />
+              <use href="#wake" />
+            </g>
+          </g>
+          <g transform="translate(1136 400) scale(.58)">
+            <g class="boat">
+              <use href="#sailboat" />
+              <use href="#wake" />
+            </g>
+          </g>
+          <g class="ripples" stroke="#fff4cc" stroke-width="2" stroke-linecap="round" opacity="0">
+            <path d="M1060 387h24m94 8h18m-13 51h34m-67 28h28" />
+            <path d="M1080 398h17m103 16h26m-60 18h24m-10 56h44" />
+            <path d="M1050 409h21m99 4h13m21 51h27m-109 24h29" />
+            <path d="M1080 419h28m90 10h14m-41 30h20m17 41h37" />
+          </g>
+          <rect class="lake-area" x="830" y="90" width="610" height="430" fill="transparent" />
+        </svg>
+      </div>
+
       <div class="topbar">
         <div class="wrap bar">
           <nav>
@@ -401,7 +457,7 @@
               />
               <circle cx="211" cy="27" r="8" fill="#eb703d" stroke="#fffaf0" stroke-width="2.2" />
             </svg>
-            <div class="venue">NeurIPS <span>2025</span></div>
+            <div class="venue">NeurIPS <span>2025</span> <span class="location">· San Diego</span></div>
             <div class="paper-info">
               <h3>
                 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.15311"
@@ -426,6 +482,22 @@
                   <path d="M5 19 19 5M6 5h13v13" /></svg></a
               ><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2505.15311"
                 >PDF
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><a
+                target="_blank"
+                rel="noopener"
+                href="https://neurips.cc/media/PosterPDFs/NeurIPS%202025/119725.png?t=1763998678.8545682"
+                title="Poster presented at NeurIPS 2025 in San Diego"
+                >Poster
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
@@ -549,7 +621,7 @@
             <h3>ByteDance Seed</h3>
             <p>Student Researcher · Code Generation</p>
             <p>
-              I studied how training on individual programming skills, such as planning and verification,
+              I studied how mid-training on individual programming skills, such as planning and verification,
               affects later reinforcement learning.
             </p>
           </div>

@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="color-scheme" content="only light" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="theme.js"></script>
     <meta name="darkreader-lock" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Yurun Yuan · Computer Science · UW–Madison</title>
@@ -22,7 +23,7 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=6"></script>
@@ -30,6 +31,7 @@
     <script defer src="madison.js?v=5"></script>
     <noscript
       ><style>
+        .theme-toggle,
         .idea-toggle {
           display: none;
         }
@@ -49,14 +51,28 @@
       <div class="madison" aria-hidden="true">
         <svg viewBox="0 0 1440 520" fill="none">
           <defs>
+            <radialGradient id="lunar-halo">
+              <stop stop-color="#fff5d3" stop-opacity=".52" />
+              <stop offset=".44" stop-color="#b4d6fb" stop-opacity=".26" />
+              <stop offset="1" stop-color="#89b7f0" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="moon-face" x2=".4" y2="1">
+              <stop stop-color="#fffae2" />
+              <stop offset="1" stop-color="#d5e9f6" />
+            </linearGradient>
+            <g id="lantern">
+              <circle r="11" fill="url(#sunlight)" opacity=".72" />
+              <circle r="2.1" fill="#ffe5a4" />
+              <circle r="1.2" fill="#fffde2" />
+            </g>
             <g id="sailboat">
               <path stroke="#163f55" stroke-width=".8" d="M0 0V-43" />
-              <path fill="#fffdf1" d="M-1-43V-5L-21.5-4.3ZM1-37V-4.7L14-5Z" />
+              <path fill="currentColor" d="M-1-43V-5L-21.5-4.3ZM1-37V-4.7L14-5Z" />
               <path fill="#163f55" d="M-23-2H17L12.5 1.5-18 2Z" />
             </g>
             <path
               id="wake"
-              stroke="#fffdf1"
+              stroke="currentColor"
               stroke-width="1.6"
               d="M-2 3H11M-5 6H9M-6 8H8M-11 13H5M-12 15H3M-17 21H2"
             />
@@ -66,6 +82,31 @@
               <stop offset="1" stop-color="#ffcd76" stop-opacity="0" />
             </radialGradient>
           </defs>
+          <image class="night-scene" width="1440" height="520" href="assets/madison-night.webp" />
+          <g transform="translate(1197 177)">
+            <g class="orb">
+              <clipPath id="sun-edge"><circle r="42" /></clipPath>
+              <g clip-path="url(#sun-edge)">
+                <circle r="42" fill="#f5a15e" />
+                <path
+                  fill="#fff5dc"
+                  d="M-65-10L9-13H75L10-10ZM-72-9L-38-11L44-9ZM-21-7L65-10V-6ZM-53 27L5 25L-16 27ZM-46 30L22 28L-23 31ZM-21 23L60 20L42 23ZM-16 25L55 23L42 26ZM4 28L51 26L32 28Z"
+                />
+              </g>
+              <g class="moon">
+                <circle r="108" fill="url(#lunar-halo)" />
+                <circle r="42" fill="url(#moon-face)" />
+                <g fill="#9cbbd2" opacity=".23">
+                  <path
+                    d="M-32-15Q-23-37-7-33Q-15-22-10-17L-16-7Q-28 1-32-15ZM8 15L20 8L24 15L32 19Q25 31 11 32L6 24Z"
+                  />
+                  <circle cx="21" cy="-8" r="6" />
+                  <circle cx="-23" cy="14" r="4" />
+                  <circle cx="-14" cy="20" r="2.5" />
+                </g>
+              </g>
+            </g>
+          </g>
           <g class="flock">
             <g transform="translate(1024 153)"><use href="#gull" /></g>
             <g transform="translate(1063 121) scale(.69)"><use href="#gull" /></g>
@@ -82,12 +123,20 @@
           <g transform="translate(925 410)">
             <g class="boat">
               <use href="#sailboat" />
+              <g class="boat-light">
+                <use href="#lantern" x="-8" y="-3" />
+                <path d="M-10 4h10m-8 4h6m-9 5h8m-6 4h3" stroke="#ffcf81" stroke-width="1.4" opacity=".8" />
+              </g>
               <use href="#wake" />
             </g>
           </g>
           <g transform="translate(1136 400) scale(.58)">
             <g class="boat">
               <use href="#sailboat" />
+              <g class="boat-light">
+                <use href="#lantern" x="-8" y="-3" />
+                <path d="M-10 4h10m-8 4h6m-9 5h8m-6 4h3" stroke="#ffcf81" stroke-width="1.4" opacity=".8" />
+              </g>
               <use href="#wake" />
             </g>
           </g>
@@ -124,6 +173,10 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
+              <g class="boat-light" transform="translate(-49 -16) scale(1.7)">
+                <use href="#lantern" />
+                <path d="M-6 13h12m-9 4h6m-10 4h9m-4 5h6" stroke="#ffce79" stroke-width="1.7" />
+              </g>
               <g class="paddle">
                 <path stroke="#153c51" stroke-width="2.1" d="M-45-6L41-50" />
                 <path
@@ -133,85 +186,93 @@
               </g>
             </g>
           </g>
-          <!-- A bend in the road, glimpsed through the pines. -->
-          <defs>
-            <linearGradient id="bend">
-              <stop stop-color="#527976" stop-opacity="0" />
-              <stop offset=".46" stop-color="#749288" stop-opacity=".62" />
-              <stop offset="1" stop-color="#355d68" stop-opacity="0" />
-            </linearGradient>
-            <filter id="beam-softness" x="-10%" y="-40%" width="120%" height="180%">
-              <feGaussianBlur stdDeviation="2.6" />
-            </filter>
-            <g id="fir" fill="currentColor">
-              <path d="M-1 0L0-60L1.5 0Z" />
-              <path
-                d="M0-65L-1-55L-3-50L-1-51L-5-43L-2-45L-6-37L-3-38L-7-32L-4-33L-8-25L-5-26L-10-19L-5-20L-11-12L-7-13L-12-6L0-10L11-7L7-12L12-11L6-19L10-17L5-25L9-24L4-32L7-31L3-39L5-38L2-46L4-45L1-53L3-52Z"
-              />
-            </g>
-            <clipPath id="kona-glass">
-              <path
-                d="M23-33.6Q32-43.8 37-44H56L47-32.6ZM63-36Q66-44 72-44L73-34L72-34.4L71-36ZM74-44L81-43L85-36L76-34Z"
-              />
-            </clipPath>
-          </defs>
-          <path fill="url(#bend)" d="M1309 393Q1323 373 1379 369T1441 354V364Q1428 370 1384 374T1309 393" />
-          <path d="M1326 383Q1344 376 1360 374M1400 370L1411 369" stroke="#a49e76" opacity=".5" />
-          <!-- White 2025 Hyundai Kona, turned slightly toward the lake. -->
-          <g transform="translate(1356 374) rotate(-1) scale(.35)" opacity=".87">
-            <ellipse transform="translate(51 -2) rotate(-2)" rx="49" ry="4.2" fill="#0a2634" opacity=".64" />
-            <image href="assets/kona.webp" x="-1" y="-50" width="101" height="51.6" />
-            <g clip-path="url(#kona-glass)">
-              <path
-                class="windshield"
-                fill="#ffe3a9"
-                opacity=".12"
-                d="M38-31L46-45H55L47-31ZM51-31L59-45H62L54-31Z"
-              />
-            </g>
-            <g class="headlights" opacity="0">
-              <path
-                fill="#ffe7ad"
-                opacity=".16"
-                filter="url(#beam-softness)"
-                d="M2-19L-76 2V14L2-16ZM42-20L-41 7V16L42-16Z"
-              />
-              <g fill="url(#sunlight)">
-                <ellipse cx="-42" cy="9" rx="51" ry="6" transform="rotate(-8 -42 9)" opacity=".48" />
-                <circle cx="1.6" cy="-18.5" r="11" />
-                <circle cx="42" cy="-18" r="14" />
+          <g class="woods">
+            <!-- A bend in the road, glimpsed through the pines. -->
+            <defs>
+              <linearGradient id="bend">
+                <stop stop-color="#527976" stop-opacity="0" />
+                <stop offset=".46" stop-color="#749288" stop-opacity=".62" />
+                <stop offset="1" stop-color="#355d68" stop-opacity="0" />
+              </linearGradient>
+              <filter id="beam-softness" x="-10%" y="-40%" width="120%" height="180%">
+                <feGaussianBlur stdDeviation="2.6" />
+              </filter>
+              <g id="fir" fill="currentColor">
+                <path d="M-1 0L0-60L1.5 0Z" />
+                <path
+                  d="M0-65L-1-55L-3-50L-1-51L-5-43L-2-45L-6-37L-3-38L-7-32L-4-33L-8-25L-5-26L-10-19L-5-20L-11-12L-7-13L-12-6L0-10L11-7L7-12L12-11L6-19L10-17L5-25L9-24L4-32L7-31L3-39L5-38L2-46L4-45L1-53L3-52Z"
+                />
               </g>
-              <path stroke="#fff9d9" stroke-width="1.5" d="M4-26Q18-24 33-25L44-25.5" />
-              <path fill="#fffef0" d="M.6-20H2.4V-17H.6ZM38-19.6L44.5-20L44-17H40Z" />
+              <clipPath id="kona-glass">
+                <path
+                  d="M23-33.6Q32-43.8 37-44H56L47-32.6ZM63-36Q66-44 72-44L73-34L72-34.4L71-36ZM74-44L81-43L85-36L76-34Z"
+                />
+              </clipPath>
+            </defs>
+            <path fill="url(#bend)" d="M1309 393Q1323 373 1379 369T1441 354V364Q1428 370 1384 374T1309 393" />
+            <path d="M1326 383Q1344 376 1360 374M1400 370L1411 369" stroke="#a49e76" opacity=".5" />
+            <!-- White 2025 Hyundai Kona, turned slightly toward the lake. -->
+            <g transform="translate(1356 374) rotate(-1) scale(.35)" opacity=".87">
+              <ellipse
+                transform="translate(51 -2) rotate(-2)"
+                rx="49"
+                ry="4.2"
+                fill="#0a2634"
+                opacity=".64"
+              />
+              <image href="assets/kona.webp" x="-1" y="-50" width="101" height="51.6" />
+              <g clip-path="url(#kona-glass)">
+                <path
+                  class="windshield"
+                  fill="#ffe3a9"
+                  opacity=".12"
+                  d="M38-31L46-45H55L47-31ZM51-31L59-45H62L54-31Z"
+                />
+              </g>
+              <g class="headlights" opacity="0">
+                <path
+                  fill="#ffe7ad"
+                  opacity=".16"
+                  filter="url(#beam-softness)"
+                  d="M2-19L-76 2V14L2-16ZM42-20L-41 7V16L42-16Z"
+                />
+                <g fill="url(#sunlight)">
+                  <ellipse cx="-42" cy="9" rx="51" ry="6" transform="rotate(-8 -42 9)" opacity=".48" />
+                  <circle cx="1.6" cy="-18.5" r="11" />
+                  <circle cx="42" cy="-18" r="14" />
+                </g>
+                <path stroke="#fff9d9" stroke-width="1.5" d="M4-26Q18-24 33-25L44-25.5" />
+                <path fill="#fffef0" d="M.6-20H2.4V-17H.6ZM38-19.6L44.5-20L44-17H40Z" />
+              </g>
             </g>
-          </g>
-          <path
-            fill="#163c50"
-            d="M1300 401L1320 390L1321 386L1330 387L1339 381L1342 383L1351 378L1357 380L1364 375L1371 377L1377 376L1379 375L1387 374L1390 371L1401 364L1414 368L1440 354V403Z"
-          />
-          <g color="#10364a">
-            <use href="#fir" transform="translate(1342 386) scale(.7 .8)" />
-            <use href="#fir" transform="translate(1349 380) scale(.42 .53)" />
-            <g class="boughs">
-              <use href="#fir" transform="translate(1389 386) scale(1.14 1.36)" />
-              <use href="#fir" transform="translate(1407 373) scale(.7 .81)" />
-              <use href="#fir" transform="translate(1429 385) scale(1.85 2.34)" />
+            <path
+              fill="#163c50"
+              d="M1300 401L1320 390L1321 386L1330 387L1339 381L1342 383L1351 378L1357 380L1364 375L1371 377L1377 376L1379 375L1387 374L1390 371L1401 364L1414 368L1440 354V403Z"
+            />
+            <g color="#10364a">
+              <use href="#fir" transform="translate(1342 386) scale(.7 .8)" />
+              <use href="#fir" transform="translate(1349 380) scale(.42 .53)" />
+              <g class="boughs">
+                <use href="#fir" transform="translate(1389 386) scale(1.14 1.36)" />
+                <use href="#fir" transform="translate(1407 373) scale(.7 .81)" />
+                <use href="#fir" transform="translate(1429 385) scale(1.85 2.34)" />
+              </g>
             </g>
+            <path
+              fill="#10364a"
+              d="M1310 402L1338 390L1354 388L1374 382L1375 379L1385 380L1393 376L1401 377L1425 370L1441 372V402Z"
+            />
+            <path
+              fill="#2e5865"
+              d="M1255 392l18-3 9 3ZM1281 396l10-5 18-3 9 7ZM1292 403l9-6 7 1 7-6 17 8 4 3ZM1371 402l23-4 14 5Z"
+            />
+            <path
+              fill="#193f54"
+              opacity=".54"
+              d="M1243 393l27-1 16 2ZM1274 397l27-3 9 2ZM1282 403L1311 401L1440 402V406L1406 405L1380 408L1362 405L1337 406Z M1301 408l37-2 18 2ZM1353 413l23-2 36 1ZM1394 416l46-3v3Z"
+            />
+            <path stroke="#8eb6b6" d="M1267 393h37m12 10h42m31-1h28m-104 4h11m51 4h31" />
           </g>
-          <path
-            fill="#10364a"
-            d="M1310 402L1338 390L1354 388L1374 382L1375 379L1385 380L1393 376L1401 377L1425 370L1441 372V402Z"
-          />
-          <path
-            fill="#2e5865"
-            d="M1255 392l18-3 9 3ZM1281 396l10-5 18-3 9 7ZM1292 403l9-6 7 1 7-6 17 8 4 3ZM1371 402l23-4 14 5Z"
-          />
-          <path
-            fill="#193f54"
-            opacity=".54"
-            d="M1243 393l27-1 16 2ZM1274 397l27-3 9 2ZM1282 403L1311 401L1440 402V406L1406 405L1380 408L1362 405L1337 406Z M1301 408l37-2 18 2ZM1353 413l23-2 36 1ZM1394 416l46-3v3Z"
-          />
-          <path stroke="#8eb6b6" d="M1267 393h37m12 10h42m31-1h28m-104 4h11m51 4h31" />
           <!-- A racket against the sunburst chair, with a shuttlecock on the table. -->
           <ellipse cx="1288" cy="515" rx="9" ry="1.2" fill="#163c50" />
           <g transform="translate(1285 515) rotate(21)">
@@ -284,6 +345,29 @@
               >
                 <path d="M5 19 19 5M6 5h13v13" /></svg
             ></a>
+            <button
+              class="theme-toggle"
+              type="button"
+              role="switch"
+              aria-label="Dark mode"
+              aria-checked="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <mask id="phase">
+                  <rect width="24" height="24" fill="white" />
+                  <circle class="eclipse" cx="15.8" cy="8.2" r="8.2" fill="black" />
+                </mask>
+                <circle class="disc" cx="12" cy="12" r="9" mask="url(#phase)" />
+                <path
+                  class="rays"
+                  d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6l1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
           </nav>
         </div>
       </div>

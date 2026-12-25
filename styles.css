@@ -306,6 +306,10 @@ p {
   --sub: #354a54;
   --line: #d7ddda;
   --accent: #14657a;
+  --rule-color: 20 55 74;
+  --quiet: #4b676e;
+  --mark: #ffcc7caa;
+  --cv-outline: #23495680;
 }
 /* Match the browser's overscroll canvas and blend the sky at both crop edges. */
 html {
@@ -315,7 +319,7 @@ header {
   background: var(--sky);
   position: relative;
   --scene-width: 100%;
-  --scene-fade: linear-gradient(90deg, #faf8f1 44%, transparent 64%);
+  --scene-fade: linear-gradient(90deg, var(--sky) 44%, transparent 64%);
 }
 .madison {
   position: absolute;
@@ -331,9 +335,8 @@ header {
   right: 0;
   width: var(--scene-width);
   height: auto;
-  background:
-    linear-gradient(var(--sky), transparent 15%),
-    url(assets/madison-lake.webp?v=2) center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 15%);
+  background: url(assets/madison-lake.webp?v=3) center / 100% 100% no-repeat;
 }
 .madison::after {
   content: "";
@@ -357,10 +360,10 @@ header {
   position: relative;
 }
 .bar {
-  box-shadow: inset 0 -1px rgb(20 55 74 / var(--rule, 0.15));
+  box-shadow: inset 0 -1px rgb(var(--rule-color) / var(--rule, 0.15));
 }
 .cv {
-  border: 1px solid #23495680;
+  border: 1px solid var(--cv-outline);
   padding: 6px 15px;
   border-radius: 30px;
 }
@@ -390,7 +393,7 @@ header {
   height: var(--photo);
   border-radius: 50%;
   box-shadow:
-    0 0 0 3px #faf8f1,
+    0 0 0 3px var(--sky),
     0 0 0 4px #244e5540;
 }
 h1,
@@ -464,7 +467,7 @@ h3 {
 @media (max-width: 760px) {
   header {
     --scene-width: 175%;
-    --scene-fade: linear-gradient(#faf8f1, transparent);
+    --scene-fade: linear-gradient(var(--sky), transparent);
     padding-bottom: 51%;
   }
   .madison::after {
@@ -506,7 +509,7 @@ h3 {
 @media (min-width: 761px) and (max-width: 1120px) {
   header {
     --scene-width: 116%;
-    --scene-fade: linear-gradient(90deg, #faf8f1 46%, transparent 66%);
+    --scene-fade: linear-gradient(90deg, var(--sky) 46%, transparent 66%);
   }
   .intro {
     padding: 36px 0;
@@ -522,7 +525,7 @@ h3 {
 @media (min-width: 761px) and (max-width: 940px) {
   header {
     --scene-width: 132%;
-    --scene-fade: linear-gradient(90deg, #faf8f1 47%, transparent 65%);
+    --scene-fade: linear-gradient(90deg, var(--sky) 47%, transparent 65%);
   }
   .intro {
     width: 53%;
@@ -581,7 +584,7 @@ header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
-  background: #faf8f1;
+  background: var(--sky);
 }
 .topbar .bar {
   height: var(--bar-height, var(--nav-height));
@@ -594,7 +597,7 @@ header {
   content: "";
   inset: 0;
   z-index: -1;
-  background: rgb(250 248 241 / 95%);
+  background: color-mix(in srgb, var(--sky) 95%, transparent);
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
   box-shadow:
@@ -660,7 +663,7 @@ header {
 }
 @media (prefers-reduced-motion: reduce) {
   .tracking .topbar {
-    background: #faf8f1;
+    background: var(--sky);
   }
 }
 @media print {
@@ -760,7 +763,7 @@ article {
     525 13.5px/1.4 DM,
     Arial,
     sans-serif;
-  color: #4b676e;
+  color: var(--quiet);
   background: transparent;
   border: 0;
   border-radius: 3px;
@@ -820,7 +823,7 @@ article {
   color: inherit;
   font-style: normal;
   font-weight: 600;
-  background: linear-gradient(178deg, transparent 14%, #ffcc7caa 25% 77%, transparent 88%) left bottom / 0%
+  background: linear-gradient(178deg, transparent 14%, var(--mark) 25% 77%, transparent 88%) left bottom / 0%
     0.67em no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -1123,5 +1126,283 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
 @keyframes reflect {
   50% {
     transform: rotate(-18deg) scale(0.72);
+  }
+}
+
+/* Manual selection takes precedence over the system preference. */
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #faf8f1;
+}
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fffefb;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: only dark;
+    --sky: #101e30;
+    --paper: #0c1725;
+    --ink: #f5f2ea;
+    --sub: #c1ceda;
+    --accent: #86d8e7;
+    --line: #2b3c50;
+    --rule-color: 205 226 242;
+    --quiet: #a1b8cb;
+    --cv-outline: #73879a;
+    --mark: #b871357a;
+  }
+  [data-theme="dark"] .idea-body {
+    --tint: #1c3141;
+  }
+  [data-theme="dark"] .values ~ .idea-body,
+  [data-theme="dark"] .reflection ~ .idea-body {
+    --tint: #342c2c;
+  }
+  [data-theme="dark"] .institution-place::before {
+    filter: brightness(1.95);
+  }
+  [data-theme="dark"] img[src$="amazon.png"] {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
+  }
+  [data-theme="dark"] img[src$="ustc.svg"] {
+    filter: brightness(2.5) saturate(0.55);
+  }
+  [data-theme="dark"] .plate > rect:first-child {
+    fill: #1c3046;
+  }
+  [data-theme="dark"] .policies > circle:first-of-type {
+    fill: #526184;
+  }
+  [data-theme="dark"] .plate g[stroke="#10566a"],
+  [data-theme="dark"] .plate g[stroke="#226177"],
+  [data-theme="dark"] .plate g[stroke="#17687b"] {
+    stroke: #77c7d3;
+  }
+  [data-theme="dark"] .plate g[stroke="#cd602e"],
+  [data-theme="dark"] .plate g[stroke="#d46839"] {
+    stroke: #ffad66;
+  }
+  [data-theme="dark"] .reflection > circle {
+    fill: #293956;
+  }
+  [data-theme="dark"] #depth stop:first-child {
+    stop-color: #1a2c44;
+  }
+  [data-theme="dark"] #depth stop:nth-child(2) {
+    stop-color: #22445a;
+  }
+  [data-theme="dark"] #depth stop:last-child {
+    stop-color: #245668;
+  }
+  [data-theme="dark"] .states {
+    filter: brightness(0.9);
+  }
+  [data-theme="dark"] .plate path[stroke="#336978"] {
+    stroke: #a1c7e5;
+  }
+}
+
+.theme-toggle {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  margin-left: -16px;
+}
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.theme-toggle svg {
+  display: block;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+}
+.theme-toggle .disc,
+.theme-toggle .rays {
+  transform-origin: 12px 12px;
+}
+.theme-toggle .rays {
+  transform: rotate(-45deg) scale(0.5);
+  opacity: 0;
+}
+[data-theme="dark"] .theme-toggle {
+  color: #ffd18b;
+}
+[data-theme="dark"] .rays {
+  transform: none;
+  opacity: 1;
+}
+[data-theme="dark"] .disc {
+  transform: scale(0.61);
+}
+[data-theme="dark"] .eclipse {
+  transform: translate(16px, -16px);
+}
+@media (max-width: 760px) {
+  .theme-toggle {
+    width: 35px;
+    height: 35px;
+    margin-left: -7px;
+  }
+  .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 410px), (min-width: 451px) and (max-width: 560px) {
+  nav {
+    gap: 10px;
+  }
+  .theme-toggle {
+    margin-left: 0;
+  }
+  .cv {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 379px) {
+  .cv svg {
+    display: none;
+  }
+}
+
+@media (max-width: 344px) {
+  nav {
+    gap: 8px;
+    margin-right: -4px;
+  }
+  .cv {
+    padding-inline: 8px;
+  }
+}
+
+.night-scene,
+.moon,
+.boat-light {
+  opacity: 0;
+}
+.boat {
+  color: #fffdf1;
+}
+.orb {
+  transform: translateY(22px) scale(1.64286);
+}
+@media screen {
+  [data-theme="dark"] :is(.night-scene, .moon, .boat-light, .headlights) {
+    opacity: 1;
+  }
+  [data-theme="dark"] .orb {
+    transform: none;
+  }
+  [data-theme="dark"] .flock {
+    opacity: 0;
+  }
+  [data-theme="dark"] .woods > :is(g:not([transform]), path) {
+    filter: brightness(0.59) saturate(0.8);
+  }
+  [data-theme="dark"] .woods image {
+    filter: brightness(0.72);
+  }
+  [data-theme="dark"] .boat {
+    color: #779bb9;
+  }
+  [data-theme="dark"] .ripples {
+    stroke: #a3c7e5;
+  }
+  [data-theme="dark"] .kayak [fill="#153c51"] {
+    fill: #071724;
+  }
+  [data-theme="dark"] .kayak [stroke="#153c51"] {
+    stroke: #071724;
+  }
+  [data-theme="dark"] .kayak [fill="#ecb075"] {
+    fill: #cd8358;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .theme-ready {
+    --ink-change: 230ms cubic-bezier(0.72, 0, 0.28, 1) 211ms;
+    --dusk: 720ms cubic-bezier(0.64, 0, 0.22, 1);
+    transition:
+      --sky var(--dusk),
+      --paper var(--dusk);
+  }
+  .theme-ready
+    :is(
+      body,
+      .home-link,
+      p,
+      p a,
+      strong,
+      .row span,
+      .resources,
+      .venue,
+      .contact,
+      .idea-toggle,
+      footer a,
+      .theme-toggle
+    ) {
+    transition: color var(--ink-change);
+  }
+  .theme-ready :is(article, .row, footer, .cv) {
+    transition: border-color var(--dusk);
+  }
+  .theme-ready :is(.plate, .affiliation img, .institution img, .woods > g, .woods > path, .woods image) {
+    transition: filter var(--dusk);
+  }
+  .theme-ready :is(.night-scene, .flock) {
+    transition: opacity var(--dusk);
+  }
+  .theme-ready .orb {
+    transition: transform 900ms cubic-bezier(0.43, 0, 0.2, 1);
+  }
+  .theme-ready .moon {
+    transition: opacity var(--dusk);
+  }
+  .theme-ready .boat {
+    transition: color var(--dusk);
+  }
+  .theme-ready .plate :is(rect, g, circle, path, stop) {
+    transition:
+      fill var(--dusk),
+      stroke var(--dusk),
+      stop-color var(--dusk);
+  }
+  .theme-ready .idea-body p {
+    transition:
+      background-color var(--dusk),
+      color var(--ink-change);
+  }
+  .theme-ready .boat-light {
+    transition: opacity 420ms ease;
+  }
+  .theme-ready[data-theme="dark"] :is(.boat-light, .headlights) {
+    transition: opacity 540ms ease 210ms;
+  }
+  .theme-ready :is(.kayak path, .kayak ellipse, .ripples) {
+    transition:
+      fill var(--dusk),
+      stroke var(--dusk);
+  }
+  .theme-ready .theme-toggle :is(.disc, .eclipse, .rays) {
+    transition:
+      transform 620ms cubic-bezier(0.34, 0.03, 0.15, 1),
+      opacity 400ms ease;
   }
 }

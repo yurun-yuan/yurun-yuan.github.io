@@ -983,15 +983,34 @@ article {
 .institution {
   display: grid;
   grid-template-columns: 54px 1fr auto;
-  column-gap: 22px;
+  gap: 8px 22px;
   align-items: start;
 }
 .institution img {
   object-fit: contain;
   justify-self: center;
 }
-.institution span {
+.institution > p {
+  grid-column: 2;
+  max-width: 720px;
+  margin: 0;
+}
+.institution-meta {
+  display: grid;
+  justify-items: end;
+  gap: 11px;
   padding-top: 3px;
+}
+.institution-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.institution-place::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: url(assets/location.svg) center / contain no-repeat;
 }
 nav a[href^="#"] {
   position: relative;
@@ -1019,9 +1038,15 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
     width: 40px;
     height: 40px;
   }
-  .institution span {
+  .institution-meta {
     grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
     padding: 0;
+  }
+  .institution-meta span {
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

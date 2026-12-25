@@ -1299,6 +1299,9 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
 .boat {
   color: #fffdf1;
 }
+.kayak {
+  color: #efbd98;
+}
 .orb {
   transform: translateY(22px) scale(1.64286);
 }
@@ -1323,6 +1326,9 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
   }
   [data-theme="dark"] .ripples {
     stroke: #a3c7e5;
+  }
+  [data-theme="dark"] .kayak {
+    color: #c99e87;
   }
   [data-theme="dark"] .kayak [fill="#153c51"] {
     fill: #071724;
@@ -1375,7 +1381,7 @@ nav a:is([aria-current], :hover, :focus-visible)::after {
   .theme-ready .moon {
     transition: opacity var(--dusk);
   }
-  .theme-ready .boat {
+  .theme-ready :is(.boat, .kayak) {
     transition: color var(--dusk);
   }
   .theme-ready .plate :is(rect, g, circle, path, stop) {

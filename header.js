@@ -72,52 +72,65 @@
     draw();
   }
 
-  // WebKit exposes the rubber-band distance directly through negative scrollY.
-  // Where scrollY is clamped, move the page and scale the identity together.
+  // WebKit reports the actual rubber-band distance. On engines which clamp
+  // scrollY to zero, drive the displacement and the identity from one value.
   const root = document.documentElement;
   const nativeBounce =
     navigator.vendor === "Apple Computer, Inc." || CSS.supports("-webkit-touch-callout", "none");
+  const layers = [
+    header.querySelector(":scope > .wrap"),
+    header.querySelector(".madison"),
+    document.querySelector("main"),
+  ];
   const limit = 118;
+  const response = 21; // time constant in ms, about 100 ms for 95% recovery
   let pull = 0,
+    target = 0,
     velocity = 0,
     springFrame,
     previousTime,
+    lastWheel,
     touchStart;
 
   function renderPull(pixels, native = false) {
     pull = pixels;
-    if (!native && pixels > 0) {
-      document.body.style.setProperty("--pull", `0 ${pixels}px`);
-    } else {
-      document.body.style.removeProperty("--pull");
-    }
+    const offset = !native && pixels ? `0 ${pixels}px` : "";
+    for (const layer of layers) layer.style.translate = offset;
     home.style.scale = pixels ? String(1 + layout.maxGrowth * Math.min(pixels / limit, 1)) : "";
   }
 
   function resetPull() {
-    if (springFrame === undefined && !pull && !velocity && touchStart === undefined) return;
+    if (!springFrame && !pull && touchStart === undefined) return;
     cancelAnimationFrame(springFrame);
-    springFrame = touchStart = undefined;
-    velocity = 0;
+    springFrame = touchStart = lastWheel = undefined;
+    target = velocity = 0;
     renderPull(0);
   }
 
-  // Critically damped motion, integrated with elapsed time so the return is
-  // identical at 60 and 120 Hz. A wheel impulse starts settling immediately.
-  function settle(now) {
-    springFrame = undefined;
-    if (scrollY !== 0 || reduced.matches) return resetPull();
-    const t = Math.max(0, now - previousTime) / 48;
-    previousTime = now;
+  // Follow a moving target instead of kicking the page with each wheel tick.
+  // This is the closed-form critically damped response, including its velocity.
+  function advance(ms) {
+    const t = ms / response;
     const decay = Math.exp(-t);
-    const change = (velocity + pull) * t;
-    const next = (pull + change) * decay;
+    const error = pull - target;
+    const change = (velocity + error) * t;
     velocity = (velocity - change) * decay;
-    if (next < 0.05 && Math.abs(velocity) < 0.05) {
-      velocity = 0;
-      renderPull(0);
-      return;
+    return target + (error + change) * decay;
+  }
+
+  function settle(now) {
+    if (scrollY !== 0 || reduced.matches) return resetPull();
+    // Wheel input has no universal gesture-end event. Allow a short gap
+    // between packets when the browser doesn't announce a momentum phase.
+    if (target && now > lastWheel + 36) {
+      const end = lastWheel + 36;
+      pull = advance(Math.max(0, end - previousTime));
+      previousTime = end;
+      target = 0;
     }
+    const next = advance(Math.max(0, now - previousTime));
+    previousTime = now;
+    if (!target && next < 0.15 && Math.abs(velocity) < 0.15) return resetPull();
     renderPull(next);
     springFrame = requestAnimationFrame(settle);
   }
@@ -126,6 +139,21 @@
     if (springFrame) return;
     previousTime = performance.now();
     springFrame = requestAnimationFrame(settle);
+  }
+
+  // Older browsers don't identify momentum. Treat a sustained taper as
+  // release, allowing a new pull as soon as the input accelerates again.
+  let previousDelta = 0,
+    previousWheel = 0,
+    falling = 0;
+  function isCoasting(event, delta, now) {
+    if (typeof event.momentum === "boolean") return event.momentum;
+    if (now - previousWheel > 80 || delta > previousDelta + 2) falling = 0;
+    else if (delta < previousDelta) falling++;
+    else if (delta > previousDelta && falling < 3) falling = 0;
+    previousWheel = now;
+    previousDelta = delta;
+    return falling >= 3;
   }
 
   function wheel(event) {
@@ -139,8 +167,16 @@
     )
       return;
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const resistance = Math.max(0, 1 - pull / limit);
-    velocity = Math.min(velocity - event.deltaY * unit * 0.85 * resistance, 2 * (limit - pull));
+    const now = performance.now();
+    const delta = -event.deltaY * unit;
+    if (isCoasting(event, delta, now)) {
+      target = 0;
+      return;
+    }
+    // Resist the pull progressively and preserve continuity on a new gesture.
+    const from = target || pull;
+    target = limit - (limit - from) * Math.exp(-delta / (limit * 6));
+    lastWheel = now;
     startSpring();
   }
 
@@ -148,8 +184,11 @@
     if (scrollY !== 0 || reduced.matches || event.touches.length !== 1) return resetPull();
     const y = event.touches[0].clientY;
     if (event.type === "touchstart" || touchStart === undefined) {
-      resetPull();
-      touchStart = y;
+      // Catch a returning header at its current position on the next drag.
+      cancelAnimationFrame(springFrame);
+      springFrame = undefined;
+      target = velocity = 0;
+      touchStart = y + 2 * limit * Math.log1p(-Math.min(pull / limit, 0.9999));
       return;
     }
     touchStart = Math.min(touchStart, y);

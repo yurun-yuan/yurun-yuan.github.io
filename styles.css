@@ -593,11 +593,6 @@ header {
 .elastic-top .madison {
   background-color: var(--sky);
 }
-.elastic-top header > .wrap,
-.elastic-top .madison,
-.elastic-top main {
-  translate: var(--pull, none);
-}
 .tracking .home-link > * {
   position: absolute;
   top: 50%;

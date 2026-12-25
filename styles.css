@@ -332,7 +332,7 @@ header {
   height: auto;
   background:
     linear-gradient(var(--sky), transparent 15%),
-    url(assets/madison-lake.webp) center / 100% 100% no-repeat;
+    url(assets/madison-lake.webp?v=2) center / 100% 100% no-repeat;
 }
 .madison::after {
   content: "";

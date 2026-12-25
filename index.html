@@ -20,12 +20,12 @@
       content="Research on reinforcement learning for language model reasoning and multi-step decision making."
     />
     <meta property="og:image" content="https://yurun-yuan.github.io/assets/madison.webp" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <script defer src="phd-year.js"></script>
     <script defer src="email.js"></script>
     <script defer src="header.js?v=6"></script>
     <script defer src="papers.js?v=3"></script>
-    <script defer src="madison.js"></script>
+    <script defer src="madison.js?v=2"></script>
     <noscript
       ><style>
         .idea-toggle {
@@ -95,6 +95,130 @@
             <path d="M1050 409h21m99 4h13m21 51h27m-109 24h29" />
             <path d="M1080 419h28m90 10h14m-41 30h20m17 41h37" />
           </g>
+          <!-- The kayak and its reflection move together, while the paddle pivots at chest height. -->
+          <g transform="translate(1000 457) scale(.51)" opacity=".91">
+            <g class="kayak">
+              <path
+                stroke="#ffdfac"
+                stroke-width="2"
+                d="M-82 3h36m-4 5h28m15-4h45m-19 7h22m-6-5h47M-18 14h30"
+                opacity=".7"
+              />
+              <path fill="#f9f2cf" d="M-48 0l-68 4v1ZM48 0l68 4v1Z" />
+              <path d="M-79-11Q-48-9-23-11H24Q46-9 76-13L62-3Q42 3-56 0Z" fill="#8e4e3d" />
+              <path d="M-80-12Q-31-10-22-13H20Q37-10 76-14L65-8Q-10-2-71-7Z" fill="#ecb075" />
+              <path d="M-76-11Q-3-8 73-13" stroke="#ffe39a" stroke-width="1.6" />
+              <ellipse cy="-11.7" rx="22" ry="2.9" fill="#153c51" />
+              <path d="M-10-12L-9-27Q-10-35-4-36L-5-41L3-40L3-36Q10-35 11-27L12-12Z" fill="#153c51" />
+              <path d="M-6-36Q-2-33 5-35L10-31L11-18H-7L-9-32Z" fill="#ce7752" />
+              <path d="M-6-34L-5-20M5-34L7-20M-7-23L10-24" stroke="#153c51" stroke-width="2" />
+              <path d="M-6-41L-7-46Q-6-51 0-51Q6-50 5-44L2-38H-5Z" fill="#153c51" />
+              <path d="M-11-45L-3-49L4-48L5-45Z" fill="#306072" />
+              <path
+                class="arms"
+                d="M-8-30L-15-20L-20-19M7-31L15-26L16-37"
+                stroke="#153c51"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <g class="paddle">
+                <path stroke="#153c51" stroke-width="2.1" d="M-45-6L41-50" />
+                <path
+                  fill="#153c51"
+                  d="M32-46Q40-55 56-60L59-54Q45-46 32-46ZM-36-12Q-52-10-63-1L-59 5Q-45 0-36-12Z"
+                />
+              </g>
+            </g>
+          </g>
+          <!-- A clearing between the trees and the water. -->
+          <path
+            fill="#285465"
+            d="M1228 394Q1240 391 1245 391Q1251 386 1256 389L1289 387L1321 385L1440 389V403H1301L1291 399L1244 398Z"
+          />
+          <path fill="#557877" d="M1236 393Q1264 387 1309 389L1332 392L1319 395H1266Z" />
+          <path stroke="#b6ab7c" d="M1242 393l40-1m5 1h24" opacity=".7" />
+          <path stroke="#44727b" stroke-width="2" d="M1249 401h32m39 6h42m-86-4h36m89 3h39" />
+          <defs>
+            <g id="player" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cy="-.2" rx="8" ry="1" fill="#264d59" />
+              <path d="M-2-8L-4-3L-6 0M0-8L4-5L5 0" stroke="#99b1aa" stroke-width="1.8" />
+              <path d="M-3-10L-4-6L1-6L2-10" fill="#18394d" />
+              <path d="M-2-13L-5-11L-6-13" stroke="#c9a686" stroke-width="1.4" />
+              <path d="M-3-9L-2-15L2-16L2-9Z" fill="currentColor" />
+              <circle cx="1" cy="-18" r="2.2" fill="#dfb68b" />
+              <path d="M-1-17Q-3-21 1-21Q3-21 3.6-19L1-19L0-17Z" fill="#102f40" />
+              <path stroke="#ced2ba" stroke-width="1.3" d="M-7 0h2M5 0h2" />
+            </g>
+            <g id="racket">
+              <path
+                d="M1-14L4-13L7-16"
+                stroke="#d7ae88"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M6-15L10-19" stroke="currentColor" stroke-width="1" />
+              <ellipse
+                cx="11"
+                cy="-20"
+                rx="1.8"
+                ry="2.65"
+                transform="rotate(40 11 -20)"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+            </g>
+          </defs>
+          <g opacity=".88">
+            <g transform="translate(1260 393) scale(.9)" color="#bf704a">
+              <use href="#player" />
+              <use class="racket" color="#214858" href="#racket" />
+            </g>
+            <g transform="translate(1317 393) scale(-.9 .9)" color="#bed0c6">
+              <use href="#player" />
+              <use class="racket" color="#e3d7b2" href="#racket" />
+            </g>
+            <g class="shuttle" transform="translate(1288.5 358)">
+              <path fill="#fff5d5" d="M0-.8L-3-1.8V1.8L0 .8Z" />
+              <circle r="1" fill="#ffce8a" />
+            </g>
+          </g>
+          <!-- White 2025 Hyundai Kona under the pines. -->
+          <path fill="#476979" d="M1330 394L1440 392V399H1343Z" />
+          <g transform="translate(1361 396) scale(.45)" opacity=".86">
+            <ellipse cx="49" rx="54" ry="4" fill="#163d50" />
+            <path
+              fill="#e2e8df"
+              d="M0-8L2-20Q6-24 23-26L39-35Q43-38 58-38L92-36L89-33L97-25L99-12L95-7L5-5Z"
+            />
+            <path fill="#fff7e2" d="M2-20Q6-24 23-26L39-35Q43-38 58-38L92-36L47-35L26-23Z" />
+            <path fill="#285064" d="M26-24L41-34Q45-36 55-36L82-34L90-27L74-25Z" />
+            <path fill="#668594" d="M33-25L47-34H57L51-25ZM60-34H69L64-26H56Z" />
+            <path fill="#abbec1" d="M28-20L67-12L91-24L74-9L31-8Z" />
+            <path fill="#1c3b4b" d="M0-17L12-19H25L33-10L66-11L75-21L98-23L99-9L95-5H4L0-8Z" />
+            <path fill="#c3644a" d="M88-22L98-23V-17H94Z" />
+            <path stroke="#ffe9ac" stroke-width="2" d="M2-20H16M3-15H9" />
+            <g fill="#102c3a" stroke="#254859" stroke-width="1.5">
+              <circle cx="20" cy="-8" r="8.6" />
+              <circle cx="81" cy="-8" r="8.6" />
+            </g>
+            <g stroke="#a4b6b6" stroke-width="3">
+              <circle cx="20" cy="-8" r="4" />
+              <circle cx="81" cy="-8" r="4" />
+            </g>
+            <g class="headlights" opacity="0">
+              <path fill="#ffdc91" opacity=".28" d="M5-15L-78-4L-62 1L5-10Z" />
+              <ellipse cx="4" cy="-14" rx="26" ry="15" fill="url(#sunlight)" />
+              <path stroke="#fff7d0" stroke-width="3" d="M2-20H16M3-15H9" />
+              <path stroke="#ffad72" stroke-width="3" d="M91-21H98" />
+              <path stroke="#ffe7ab" stroke-width="2.5" d="M-10 22H12M-14 28H3M-9 34H0" />
+            </g>
+          </g>
+          <path
+            fill="#173f50"
+            d="M1322 399q0-8 6-6q1-9 7-5q6-8 8 4q6-5 8 2q6-4 9 5ZM1399 400q4-9 9-6q5-9 9-4q8-12 11-3q4-4 12-4v17Z"
+          />
           <rect class="lake-area" x="830" y="90" width="610" height="430" fill="transparent" />
         </svg>
       </div>

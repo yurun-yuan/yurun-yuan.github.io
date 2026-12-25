@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -40 108 43" width="1080" height="430" fill="none">
+  <defs>
+    <linearGradient id="paint" x2=".08" y2="1">
+      <stop stop-color="#fff9ed"/>
+      <stop offset=".18" stop-color="#d5dfe2"/>
+      <stop offset=".39" stop-color="#a3b5bd"/>
+      <stop offset=".47" stop-color="#edf2ed"/>
+      <stop offset=".55" stop-color="#fffdfa"/>
+      <stop offset=".78" stop-color="#c9d6db"/>
+      <stop offset="1" stop-color="#758b97"/>
+    </linearGradient>
+    <linearGradient id="hood" x2=".23" y2="1">
+      <stop stop-color="#aeccd4"/>
+      <stop offset=".65" stop-color="#fffbec"/>
+      <stop offset="1" stop-color="#cedbe2"/>
+    </linearGradient>
+    <linearGradient id="wind" x2=".83" y2=".35">
+      <stop stop-color="#263745"/>
+      <stop offset=".46" stop-color="#536775"/>
+      <stop offset=".72" stop-color="#95b0b9"/>
+      <stop offset="1" stop-color="#374b5a"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".18" y2="1">
+      <stop stop-color="#182831"/>
+      <stop offset=".46" stop-color="#4c6774"/>
+      <stop offset="1" stop-color="#233b45"/>
+    </linearGradient>
+    <linearGradient id="panel" x2=".6" y2=".9">
+      <stop stop-color="#7b939f"/>
+      <stop offset=".7" stop-color="#adc0c9"/>
+      <stop offset="1" stop-color="#f9faf4"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".07" y2="1">
+      <stop stop-color="#4c5c64"/>
+      <stop offset=".25" stop-color="#25333b"/>
+      <stop offset=".76" stop-color="#11212c"/>
+      <stop offset="1" stop-color="#394c58"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2=".25" y2="1">
+      <stop stop-color="#fdf9e8"/>
+      <stop offset=".5" stop-color="#81939b"/>
+      <stop offset="1" stop-color="#d5dcde"/>
+    </linearGradient>
+    <radialGradient id="rubber">
+      <stop offset=".63" stop-color="#0b1219"/>
+      <stop offset=".85" stop-color="#243039"/>
+      <stop offset="1" stop-color="#101920"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop offset=".55" stop-color="#0d2028" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#0c2632" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mesh" width="1.9" height="1.3" patternUnits="userSpaceOnUse">
+      <path d="M0 .65L.95 0L1.9 .65L.95 1.3Z" stroke="#54626b" stroke-width=".24"/>
+    </pattern>
+    <path id="spoke" d="M-.65-1L-1.6-5.45L-.7-5.7L0-2.3L1-5.6L1.65-5.4L.55-.9Z" fill="#bdc8c9"/>
+    <g id="wheel">
+      <ellipse cx="-.9" rx="8.7" ry="8.9" fill="#09131b"/>
+      <g transform="scale(.875 1)">
+        <circle r="9" fill="url(#rubber)"/>
+        <circle r="6.05" fill="#132029" stroke="url(#alloy)" stroke-width=".6"/>
+        <circle r="4.3" stroke="#40525d" stroke-width="1.2"/>
+        <use href="#spoke"/>
+        <use href="#spoke" transform="rotate(72)"/>
+        <use href="#spoke" transform="rotate(144)"/>
+        <use href="#spoke" transform="rotate(216)"/>
+        <use href="#spoke" transform="rotate(288)"/>
+        <circle r="1.65" fill="url(#alloy)"/>
+        <circle r=".87" fill="#3a4852"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="49" cy="-.6" rx="54" ry="3.5" fill="url(#shadow)"/>
+  <path fill="#0b151c" d="M3-10L20-8L80-8V-4L29-2L15-3Q14-.4 12-.4H9Q5-.4 3-10"/>
+  <!-- Roof rails and pearl bodywork -->
+  <path d="M37-37Q39-38.7 57-38.6L76-38M52-37Q57-39.5 81-37" stroke="#768995" stroke-width=".8"/>
+  <path fill="url(#paint)" d="M.5-9L1-19Q2-22 7-23.4L20-26Q30-34.2 35-36Q38-37.9 51-38Q74-38.1 94.5-35.5L94-34.4L91-33.5L97-25L98.3-23L98-11Q98-8 95-7L29-5L2-6Z"/>
+  <path d="M33-35Q43-40 94.5-35.6" stroke="#fffae6" stroke-width=".62"/>
+  <path fill="#26323d" d="M85-34L94-34.4L92-33L97.5-25L94-25L90-27Z"/>
+  <!-- Windshield and side glass with the tree line reflected in the lower edge -->
+  <path fill="#162630" d="M19-25.4Q33-36 37.3-36L51-35.9L37-24.4Z"/>
+  <path fill="url(#wind)" d="M21-26L34.6-34.8Q37-35.8 49.7-35.2L36-25Z"/>
+  <path fill="#dae4dc" opacity=".4" d="M24-26L37-35H42L29-25.8Z"/>
+  <path fill="#12232f" d="M38.5-24.8Q48-34.3 56-35.7Q68-36.1 85.3-34.4L92.2-27.3L77-25.1Z"/>
+  <path fill="url(#glass)" d="M42-25.6Q52-34.9 57-34.6L83.5-33.8L90-27.8L76-26Z"/>
+  <path fill="#152a36" opacity=".74" d="M47-25.7L49-28L50-27L52-31L53-27L55-28L56-27L57-30L59-26L66-26L68-29L69-28L71-32L73-27L78-28L81-31L82-29L85-32L88-27.5L76-25.9Z"/>
+  <path d="M61-35L59-25.3M78-34L79-26" stroke="#12212a" stroke-width="1.9"/>
+  <path d="M39-24.9L77-25.3L91-27.3" stroke="#d1dce1" stroke-width=".52"/>
+  <!-- Creased doors, sills and lamps wrapping into the wheel arches -->
+  <path fill="url(#panel)" d="M36-21L69-12.7L81-21L75-9.6L43-8Z"/>
+  <path fill="#f6f8f7" d="M41-20L70-14L80-21L69-12.7Z"/>
+  <path d="M42-24.5L41-18L45-8M60-24.9L59-8.3M79-25L77-19" stroke="#607989" stroke-width=".33"/>
+  <path d="M53-22H57M71-22.7H75" stroke="#718793" stroke-width=".75" stroke-linecap="round"/>
+  <path d="M54-22.35H57M72-23H75" stroke="white" stroke-width=".35"/>
+  <path fill="url(#trim)" d="M0-9L.8-18L22-19L31-20.1Q37-20.7 40-17L44.5-9L71.8-10L76.4-19Q78-21.7 84-22L98.6-23.6L99.2-19L99-11L96-7L76-6L40-4L22-4L2-6Z"/>
+  <path fill="#cf5746" d="M84-23L98-25L98-21L95.6-17.3L92.8-21.3Z"/>
+  <path stroke="#ffa780" stroke-width=".68" d="M90-23.6L98-24.7"/>
+  <path d="M44-8L72-9L70-7.1L45-6Z" fill="url(#alloy)"/>
+  <path d="M43.2-8L39-16Q37-20 31-19L27-18M73-10L77-18Q79-21 85-21L92-19" stroke="#677680" stroke-width=".6"/>
+  <use href="#wheel" transform="translate(33 -8)"/>
+  <use href="#wheel" transform="translate(84 -8.1) scale(.94)"/>
+  <!-- Hood, mirror and front fascia -->
+  <path fill="url(#hood)" d="M1-20.7Q4-24.2 21-26L37-24.8L23-20Z"/>
+  <path d="M5-22.6L17-25.3M23-21L34-24.5" stroke="#fffdf2" stroke-width=".6"/>
+  <path d="M42-24L44-27L48-26Q49-24 46-24Z" fill="#162932"/>
+  <path d="M43-26Q44-28.3 47-27.5L48-26Z" fill="#ebeee7"/>
+  <path d="M1-21Q10-19.8 22-20.3L31-21.7" stroke="#172c36" stroke-width="2.7"/>
+  <path d="M1-21Q10-19.8 22-20.3L31-21.7" stroke="#fff7d8" stroke-width="1.35"/>
+  <path fill="url(#paint)" d="M.6-19.6L22-18.9L18.5-14.8L4.8-15Z"/>
+  <ellipse cx="11.8" cy="-22.2" rx="1.85" ry=".74" stroke="#556874" stroke-width=".35"/>
+  <path d="M10.9-21.8L11.2-22.7L12.4-21.9L12.8-22.6" stroke="#556874" stroke-width=".29"/>
+  <path fill="#081822" stroke="#5b6a72" stroke-width=".4" d="M5-14.8L18.6-14.3L21-8L2-8Z"/>
+  <path fill="url(#mesh)" d="M5-14.8L18.6-14.3L21-8L2-8Z"/>
+  <path fill="#0b1721" d="M.5-18L4-17L3-13L.3-12ZM19-17L26-17.6L23-11L21-10Z"/>
+  <path fill="#ffedc5" d="M.8-17H3L2.7-14H.7ZM20-16.6L25-17L24-14.5L20.8-14Z"/>
+  <path stroke="#aecad6" stroke-width=".9" d="M21-13L23.8-13.5M1-12.5H2"/>
+  <path fill="url(#alloy)" d="M.5-9L3-7.8L20-7L23-9.4L22-5.4L2-6Z"/>
+</svg>
